@@ -1175,6 +1175,138 @@
   },
   "gallery": [
     {
+      "id": "idea-25",
+      "category": "Creators",
+      "headline": "golden hour",
+      "subline": "my favorite deadline.",
+      "boldSuffix": "deadline.",
+      "style": "Dusk",
+      "font": "Lora",
+      "element": "Sparkles",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-26",
+      "category": "Developers",
+      "headline": "git commit",
+      "subline": "I put it in writing.",
+      "boldSuffix": "in writing.",
+      "style": "Midnight",
+      "font": "JetBrains Mono",
+      "element": "Dashed",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-27",
+      "category": "Product",
+      "headline": "user research",
+      "subline": "that pause was the answer.",
+      "boldSuffix": "the answer.",
+      "style": "Sorbet",
+      "font": "Manrope",
+      "element": "Loop",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-28",
+      "category": "Data",
+      "headline": "outlier",
+      "subline": "tell me your story.",
+      "boldSuffix": "your story.",
+      "style": "green",
+      "font": "Space Grotesk",
+      "element": "Orbit",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-29",
+      "category": "Writers",
+      "headline": "in the margins",
+      "subline": "where the story starts.",
+      "boldSuffix": "story starts.",
+      "style": "cream",
+      "font": "Lora",
+      "element": "Scribble",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-30",
+      "category": "Everyday",
+      "headline": "quiet mode",
+      "subline": "loud ideas.",
+      "boldSuffix": "ideas.",
+      "style": "Ocean",
+      "font": "Manrope",
+      "element": "Bolt",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-31",
+      "category": "AI",
+      "headline": "temperature: 0",
+      "subline": "same joke every time.",
+      "boldSuffix": "every time.",
+      "style": "charcoal",
+      "font": "JetBrains Mono",
+      "element": "Spiral",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-32",
+      "category": "Design",
+      "headline": "color picker",
+      "subline": "somewhere between two blues.",
+      "boldSuffix": "two blues.",
+      "style": "Ocean",
+      "font": "Space Grotesk",
+      "element": "Swoop",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-33",
+      "category": "Founders",
+      "headline": "bootstrapped",
+      "subline": "my kitchen table is HQ.",
+      "boldSuffix": "HQ.",
+      "style": "Midnight",
+      "font": "Manrope",
+      "element": "Plane",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-34",
+      "category": "Quality",
+      "headline": "happy path",
+      "subline": "I took a shortcut.",
+      "boldSuffix": "a shortcut.",
+      "style": "Sorbet",
+      "font": "Space Grotesk",
+      "element": "Wave",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-35",
+      "category": "Creators",
+      "headline": "take 27",
+      "subline": "now make it look natural.",
+      "boldSuffix": "natural.",
+      "style": "indigo",
+      "font": "Manrope",
+      "element": "Star",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-36",
+      "category": "Data",
+      "headline": "sample size: 1",
+      "subline": "a very personal study.",
+      "boldSuffix": "personal study.",
+      "style": "white",
+      "font": "JetBrains Mono",
+      "element": "Arc",
+      "arrow": "auto"
+    },
+    {
       "id": "idea-01",
       "category": "Developers",
       "headline": "<em>",
@@ -1190,7 +1322,8 @@
       "subline": "it was me.",
       "boldSuffix": "me.",
       "style": "indigo",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Dashed"
     },
     {
       "id": "idea-03",
@@ -1199,7 +1332,8 @@
       "subline": "take a break.",
       "boldSuffix": "break.",
       "style": "cream",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Swoop"
     },
     {
       "id": "idea-04",
@@ -1208,7 +1342,8 @@
       "subline": "where it all started.",
       "boldSuffix": "started.",
       "style": "green",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Heart"
     },
     {
       "id": "idea-05",
@@ -1226,7 +1361,8 @@
       "subline": "some of it artificial.",
       "boldSuffix": "artificial.",
       "style": "indigo",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Sparkles"
     },
     {
       "id": "idea-07",
@@ -1235,7 +1371,8 @@
       "subline": "still asking why.",
       "boldSuffix": "why.",
       "style": "cream",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Double"
     },
     {
       "id": "idea-08",
@@ -1244,7 +1381,8 @@
       "subline": "open to new ideas.",
       "boldSuffix": "new ideas.",
       "style": "green",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Orbit"
     },
     {
       "id": "idea-09",
@@ -1262,7 +1400,8 @@
       "subline": "famous last words.",
       "boldSuffix": "last words.",
       "style": "indigo",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Spiral"
     },
     {
       "id": "idea-11",
@@ -1271,7 +1410,8 @@
       "subline": "my favorite place to look.",
       "boldSuffix": "to look.",
       "style": "cream",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Bolt"
     },
     {
       "id": "idea-12",
@@ -1280,7 +1420,8 @@
       "subline": "start by sharing your screen.",
       "boldSuffix": "your screen.",
       "style": "green",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Wave"
     },
     {
       "id": "idea-13",
@@ -1289,7 +1430,8 @@
       "subline": "still in my contacts.",
       "boldSuffix": "contacts.",
       "style": "green",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Star"
     },
     {
       "id": "idea-14",
@@ -1298,7 +1440,8 @@
       "subline": "some assembly required.",
       "boldSuffix": "required.",
       "style": "indigo",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Ribbon"
     },
     {
       "id": "idea-15",
@@ -1307,7 +1450,8 @@
       "subline": "the start of listening.",
       "boldSuffix": "listening.",
       "style": "cream",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Plane"
     },
     {
       "id": "idea-16",
@@ -1316,7 +1460,8 @@
       "subline": "especially the awkward kind.",
       "boldSuffix": "awkward kind.",
       "style": "green",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Arc"
     },
     {
       "id": "idea-17",
@@ -1334,7 +1479,8 @@
       "subline": "now in revision twelve.",
       "boldSuffix": "twelve.",
       "style": "indigo",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Scribble"
     },
     {
       "id": "idea-19",
@@ -1343,7 +1489,8 @@
       "subline": "yes, I noticed.",
       "boldSuffix": "noticed.",
       "style": "cream",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Burst"
     },
     {
       "id": "idea-20",
@@ -1352,7 +1499,8 @@
       "subline": "that’s where the button goes.",
       "boldSuffix": "button goes.",
       "style": "green",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Dashed"
     },
     {
       "id": "idea-21",
@@ -1361,7 +1509,8 @@
       "subline": "somewhere with better coffee.",
       "boldSuffix": "better coffee.",
       "style": "indigo",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Plane"
     },
     {
       "id": "idea-22",
@@ -1370,7 +1519,8 @@
       "subline": "nicely on schedule.",
       "boldSuffix": "on schedule.",
       "style": "indigo",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Swoop"
     },
     {
       "id": "idea-23",
@@ -1379,7 +1529,8 @@
       "subline": "I read the small print.",
       "boldSuffix": "small print.",
       "style": "cream",
-      "arrow": "auto"
+      "arrow": "auto",
+      "element": "Wave"
     },
     {
       "id": "idea-24",
@@ -1388,6 +1539,271 @@
       "subline": "and good coffee.",
       "boldSuffix": "good coffee.",
       "style": "green",
+      "arrow": "auto",
+      "element": "Sparkles"
+    },
+    {
+      "id": "idea-37",
+      "category": "Developers",
+      "headline": "404",
+      "subline": "weekend not found.",
+      "boldSuffix": "not found.",
+      "style": "Dusk",
+      "font": "JetBrains Mono",
+      "element": "Loop",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-38",
+      "category": "Writers",
+      "headline": "short story",
+      "subline": "it started as a novel.",
+      "boldSuffix": "a novel.",
+      "style": "green",
+      "font": "Lora",
+      "element": "Sparkles",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-39",
+      "category": "Product",
+      "headline": "scope creep",
+      "subline": "it followed me home.",
+      "boldSuffix": "home.",
+      "style": "cream",
+      "font": "Manrope",
+      "element": "Dashed",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-40",
+      "category": "AI",
+      "headline": "fine-tuning",
+      "subline": "mostly my questions.",
+      "boldSuffix": "my questions.",
+      "style": "Ocean",
+      "font": "Space Grotesk",
+      "element": "Scribble",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-41",
+      "category": "Creators",
+      "headline": "behind the lens",
+      "subline": "usually on my tiptoes.",
+      "boldSuffix": "my tiptoes.",
+      "style": "charcoal",
+      "font": "Lora",
+      "element": "Swoop",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-42",
+      "category": "Design",
+      "headline": "auto layout",
+      "subline": "if only my desk had it.",
+      "boldSuffix": "my desk had it.",
+      "style": "Midnight",
+      "font": "Space Grotesk",
+      "element": "Ribbon",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-43",
+      "category": "Quality",
+      "headline": "double click",
+      "subline": "you got two receipts.",
+      "boldSuffix": "two receipts.",
+      "style": "cream",
+      "font": "JetBrains Mono",
+      "element": "Double",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-44",
+      "category": "Founders",
+      "headline": "office hours",
+      "subline": "whenever a customer calls.",
+      "boldSuffix": "a customer calls.",
+      "style": "Ocean",
+      "font": "Manrope",
+      "element": "Heart",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-45",
+      "category": "Data",
+      "headline": "missing values",
+      "subline": "I checked under the couch.",
+      "boldSuffix": "under the couch.",
+      "style": "indigo",
+      "font": "JetBrains Mono",
+      "element": "Spiral",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-46",
+      "category": "Everyday",
+      "headline": "walk with me",
+      "subline": "good ideas need fresh air.",
+      "boldSuffix": "fresh air.",
+      "style": "Dusk",
+      "font": "Lora",
+      "element": "Plane",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-47",
+      "category": "Writers",
+      "headline": "delete key",
+      "subline": "my hardest-working editor.",
+      "boldSuffix": "editor.",
+      "style": "charcoal",
+      "font": "Manrope",
+      "element": "Scribble",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-48",
+      "category": "Product",
+      "headline": "release notes",
+      "subline": "the button is back.",
+      "boldSuffix": "back.",
+      "style": "Sorbet",
+      "font": "Space Grotesk",
+      "element": "Ribbon",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-49",
+      "category": "Creators",
+      "headline": "rough cut",
+      "subline": "the bloopers stay.",
+      "boldSuffix": "stay.",
+      "style": "Midnight",
+      "font": "Inter",
+      "element": "Bolt",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-50",
+      "category": "Writers",
+      "headline": "plot twist",
+      "subline": "the footnote was right.",
+      "boldSuffix": "was right.",
+      "style": "white",
+      "font": "Lora",
+      "element": "Spiral",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-51",
+      "category": "Data",
+      "headline": "trend line",
+      "subline": "it takes the scenic route.",
+      "boldSuffix": "scenic route.",
+      "style": "Ocean",
+      "font": "Manrope",
+      "element": "Wave",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-52",
+      "category": "Product",
+      "headline": "backlog",
+      "subline": "a museum of good intentions.",
+      "boldSuffix": "good intentions.",
+      "style": "green",
+      "font": "Space Grotesk",
+      "element": "Star",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-53",
+      "category": "Writers",
+      "headline": "word count",
+      "subline": "down to the last one.",
+      "boldSuffix": "the last one.",
+      "style": "Sorbet",
+      "font": "Lora",
+      "element": "Heart",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-54",
+      "category": "Creators",
+      "headline": "on air",
+      "subline": "the dog has a mic too.",
+      "boldSuffix": "a mic too.",
+      "style": "charcoal",
+      "font": "Space Grotesk",
+      "element": "Burst",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-55",
+      "category": "Data",
+      "headline": "SELECT *",
+      "subline": "curiosity is expensive.",
+      "boldSuffix": "expensive.",
+      "style": "Midnight",
+      "font": "JetBrains Mono",
+      "element": "Sparkles",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-56",
+      "category": "Product",
+      "headline": "prototype",
+      "subline": "please click the blue one.",
+      "boldSuffix": "the blue one.",
+      "style": "Ocean",
+      "font": "Manrope",
+      "element": "Loop",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-57",
+      "category": "Writers",
+      "headline": "first draft",
+      "subline": "spelling comes later.",
+      "boldSuffix": "later.",
+      "style": "indigo",
+      "font": "Lora",
+      "element": "Arc",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-58",
+      "category": "Creators",
+      "headline": "in the frame",
+      "subline": "a little room for luck.",
+      "boldSuffix": "luck.",
+      "style": "Dusk",
+      "font": "Space Grotesk",
+      "element": "Star",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-59",
+      "category": "Data",
+      "headline": "pie chart",
+      "subline": "I saved you a slice.",
+      "boldSuffix": "a slice.",
+      "style": "Sorbet",
+      "font": "Manrope",
+      "element": "Orbit",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-60",
+      "category": "Product",
+      "headline": "one less click",
+      "subline": "a tiny win, every day.",
+      "boldSuffix": "every day.",
+      "style": "cream",
+      "font": "Inter",
+      "element": "Bolt",
       "arrow": "auto"
     }
   ],

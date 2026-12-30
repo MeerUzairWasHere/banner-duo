@@ -11,6 +11,12 @@ export async function matrix() {
   let core = 0,
     total = 0
   const illustration = await prepare(initialDraft())
+  const designs = await Promise.all(
+    gallery.map(async (idea) => {
+      const draft = { ...initialDraft(), ...design(idea) }
+      return { id: idea.id, draft, picture: await prepare(draft) }
+    }),
+  )
   for (const p of presets) {
     const { frames } = layoutArea(p)
     const example = render(canvas, initialDraft(), p, illustration)
@@ -39,9 +45,8 @@ export async function matrix() {
         errors.push(p.id + ' ' + name + ' missing stroke')
       elementChecks++
     }
-    for (const g of gallery) {
-      const draft = { ...initialDraft(), ...design(g), presetId: p.id }
-      const { boxes, warnings, element } = render(canvas, draft, p)
+    for (const g of designs) {
+      const { boxes, warnings, element } = render(canvas, { ...g.draft, presetId: p.id }, p, g.picture)
       const objects = element ? [...boxes, element] : boxes
       if (boxes.length !== 2 || boxes.some((b) => b.w <= 0 || b.h <= 0) || warnings.length)
         errors.push([p.id, g.id, ...warnings].join(' '))

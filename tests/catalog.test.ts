@@ -18,15 +18,20 @@ import { createStudio, savedData } from '../src/lib/studio'
 import { contrast } from '../src/lib/painting'
 
 describe('catalog', () => {
-  it('has 40 distinct linked placements, 7 core formats and 24 valid starting points', () => {
+  it('has 40 distinct linked placements, 7 core formats and 60 valid starting points', () => {
     expect(byId.size).toBe(40)
     expect(presets.filter((p) => p.phase === 'first')).toHaveLength(7)
     expect(new Set(presets.map(slug)).size).toBe(40)
     for (const p of presets)
       for (const key of p.sourceKeys) expect(sources[key].url).toMatch(/^https:\/\//)
-    expect(gallery).toHaveLength(24)
+    expect(gallery).toHaveLength(60)
+    expect(new Set(gallery.map((item) => item.id)).size).toBe(gallery.length)
+    expect(new Set(gallery.map((item) => item.headline)).size).toBe(gallery.length)
+    expect(new Set(gallery.map((item) => item.category)).size).toBe(10)
     for (const item of gallery) {
       const draft = draftSchema.parse({ ...initialDraft(), ...design(item) })
+      expect(draft.font).toBe(item.font)
+      expect(draft.scene).toBe(item.scene)
       expect(draft.subline.slice(draft.boldBottom![0])).toBe(item.boldSuffix)
       expect(contrast(draft.bg, draft.fg)).toBeGreaterThan(4.5)
     }

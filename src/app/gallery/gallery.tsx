@@ -8,7 +8,8 @@ import { useStudio } from '@/lib/studio'
 import { design, gallery, swatches, matches, type Idea } from '@/lib/catalog'
 import { Button } from '@/components/ui/button'
 
-const categories = ['All', ...new Set(gallery.map((i) => i.category))]
+const categories = ['All', ...Array.from(new Set(gallery.map((i) => i.category))).sort()]
+const styles = Array.from(new Set(gallery.map((i) => i.style))).sort((a, b) => a.localeCompare(b, 'en'))
 export function Gallery() {
   const { draft, edit, favorites, favorite, ready } = useStudio()
   const [query, search] = useState('')
@@ -25,7 +26,15 @@ export function Gallery() {
       (category === 'All' || category === i.category) &&
       (!liked || favorites.includes(i.id)) &&
       (!style || style === i.style) &&
-      matches(query, i.headline, i.subline, i.category),
+      matches(
+        query,
+        i.headline,
+        i.subline,
+        i.category,
+        i.style,
+        i.font,
+        i.arrow !== 'off' ? i.element : undefined,
+      ),
   )
   function surprise() {
     const choices = list.filter((i) => i.headline !== draft.headline)
@@ -38,7 +47,7 @@ export function Gallery() {
         <div className="library-title">
           <div>
             <h1>Design gallery</h1>
-            <p>Pick a starting point. Your platform stays the same.</p>
+            <p>Choose from {gallery.length} editable designs. Your banner size stays the same.</p>
           </div>
           <button className="primary" onClick={surprise} disabled={!ready || !list.length}>
             <Shuffle size={16} />
@@ -54,7 +63,7 @@ export function Gallery() {
               onChange={(e) => setStyle(e.target.value)}
             >
               <option value="">All styles</option>
-              {Array.from(new Set(gallery.map((i) => i.style))).map((s) => (
+              {styles.map((s) => (
                 <option value={s} key={s}>
                   {s[0].toUpperCase() + s.slice(1)}
                 </option>
@@ -66,7 +75,7 @@ export function Gallery() {
             Favorites ({favorites.length})
           </button>
         </div>
-        <div className="tabs">
+        <div className="tabs gallery-topics">
           {categories.map((name) => (
             <button key={name} aria-pressed={category === name} onClick={() => choose(name)}>
               {name}
@@ -78,12 +87,17 @@ export function Gallery() {
             const [background, color] = swatches[i.style]
             const saved = favorites.includes(i.id)
             const regular = i.subline.slice(0, -i.boldSuffix.length)
-            const scale = Math.min(8, 115 / i.headline.length, 162 / i.subline.length)
+            const mono = i.font === 'JetBrains Mono'
+            const scale = Math.min(8, (mono ? 98 : 115) / i.headline.length, 162 / i.subline.length)
             return (
               <article key={i.id}>
                 <button
-                  className="sample"
-                  style={{ background, color }}
+                  className={'sample ' + (i.scene ?? '')}
+                  style={{
+                    backgroundColor: background,
+                    color,
+                    fontFamily: '"' + i.font + ' Variable", sans-serif',
+                  }}
                   disabled={!ready}
                   onClick={() => apply(i)}
                   aria-label={'Use ' + i.headline}

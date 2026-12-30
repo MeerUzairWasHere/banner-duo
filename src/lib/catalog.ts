@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import data from '../data/catalog.json'
-import { defaultElement, elementNames, elementSizes, type ElementName } from './elements'
+import { defaultElement, elementNames, elementSizes } from './elements'
 
 export const catalog = data
 export const views = ['desktop', 'mobile', 'TV', 'observed-crop-test', 'full image'] as const
@@ -50,32 +50,15 @@ export const swatches: Record<string, string[]> = {
   Midnight: ['#22224F', '#F8F5FF'],
   ...themes,
 }
-// Curated accents for the starter cards. Keep the catalog's explicit off setting.
-const accents: Record<string, ElementName> = {
-  'idea-02': 'Dashed',
-  'idea-03': 'Swoop',
-  'idea-04': 'Heart',
-  'idea-06': 'Sparkles',
-  'idea-07': 'Double',
-  'idea-08': 'Orbit',
-  'idea-10': 'Spiral',
-  'idea-11': 'Bolt',
-  'idea-12': 'Wave',
-  'idea-13': 'Star',
-  'idea-14': 'Ribbon',
-  'idea-15': 'Plane',
-  'idea-16': 'Arc',
-  'idea-18': 'Scribble',
-  'idea-19': 'Burst',
-  'idea-20': 'Dashed',
-  'idea-21': 'Plane',
-  'idea-22': 'Swoop',
-  'idea-23': 'Wave',
-  'idea-24': 'Sparkles',
-}
+const galleryStyle = z.enum(Object.keys(swatches))
+const galleryFont = z.enum(fonts).default('Inter')
+const galleryElement = z.enum(elementNames).default(defaultElement.element)
 export const gallery = catalog.gallery.map((idea) => ({
   ...idea,
-  element: accents[idea.id] ?? defaultElement.element,
+  style: galleryStyle.parse(idea.style),
+  scene: art.find((name) => name === idea.style) ?? null,
+  font: galleryFont.parse(idea.font),
+  element: galleryElement.parse(idea.element),
 }))
 export type Idea = (typeof gallery)[number]
 export function matches(search: string, ...terms: (string | undefined)[]) {
@@ -193,14 +176,14 @@ export function design(idea: Idea): Partial<Draft> {
     subline: idea.subline,
     boldTop: [0, idea.headline.length],
     boldBottom: [end - idea.boldSuffix.length, end],
-    scene: null,
+    scene: idea.scene,
     fg,
     bg,
     ...defaultElement,
     element: idea.element,
     showElement: idea.arrow !== 'off',
     align: 'right',
-    font: 'Inter',
+    font: idea.font,
     scale: 1,
   }
 }

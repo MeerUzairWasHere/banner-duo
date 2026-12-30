@@ -2,7 +2,7 @@
 
 Two lines. One impression.
 
-A browser-based banner editor for 40 placements and custom dimensions. Visitors can edit the example, remix one of 24 gallery designs, or paste their own ideas. They can save a full-size PNG or JPG without signing in.
+A browser-based banner editor for 40 placements and custom dimensions. Visitors can edit the example, remix one of 60 gallery designs across 10 categories, or paste their own ideas. They can save a full-size PNG or JPG without signing in.
 
 ![A banner exported from BannerDuo](src/app/opengraph-image.png)
 
@@ -45,7 +45,7 @@ pnpm check
 
 The check script runs ESLint, TypeScript, Vitest, a production build, and Playwright against a temporary production server on port 3245. Use `pnpm test` for unit tests alone. Run `pnpm build` before running `pnpm test:e2e` separately.
 
-The browser matrix checks font measurements, bounds and avatar intersections for 24 designs across 40 placements, including the 168 core combinations. It also checks each of the 16 elements across all 40 placements and encodes the illustrated example at each destination size. Interaction tests exercise actual saved files, history, local storage, keyboard formatting, blocked clipboard access, font and encoding errors, and mobile layouts.
+The browser matrix checks font measurements, bounds and avatar intersections for 60 designs across 40 placements, including the 420 core combinations. It also checks each of the 16 elements across all 40 placements and encodes the illustrated example at each destination size. Interaction tests exercise actual saved files, history, local storage, keyboard formatting, blocked clipboard access, font and encoding errors, and mobile layouts.
 
 ## Implementation
 
