@@ -7,6 +7,8 @@ import '@fontsource-variable/jetbrains-mono'
 import './globals.css'
 import { StudioProvider } from '@/lib/studio'
 import { GitHubStarsProvider } from '@/components/github'
+import { Footer } from '@/components/footer'
+import { CountVisit } from '@/components/usage'
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://bannerduo.com'),
@@ -21,6 +23,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <GitHubStarsProvider>
           <StudioProvider>{children}</StudioProvider>
         </GitHubStarsProvider>
+        <Footer />
+        <CountVisit />
       </body>
     </html>
   )

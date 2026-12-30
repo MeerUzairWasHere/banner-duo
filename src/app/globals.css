@@ -296,10 +296,17 @@ nav a,
 }
 
 /* Design controls */
+@media (min-width: 901px) {
+  .editor {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+}
 .desk {
   display: grid;
   grid-template-columns: clamp(334px, 26vw, 388px) minmax(0, 1fr);
-  min-height: calc(100dvh - var(--header));
+  flex: 1;
 }
 .sidebar {
   padding: 0 var(--gutter);
@@ -1142,7 +1149,7 @@ input[type='range']::-moz-range-thumb {
     display: none;
   }
 }
-@media (min-width: 901px) and (max-height: 870px) {
+@media (min-width: 901px) and (max-height: 950px) {
   :root {
     --header: 66px;
   }
@@ -1173,7 +1180,7 @@ input[type='range']::-moz-range-thumb {
     padding-bottom: 20px;
   }
 }
-@media (min-width: 901px) and (max-height: 770px) {
+@media (min-width: 901px) and (max-height: 830px) {
   .sidebar section {
     padding: 14px 0;
   }
@@ -1197,6 +1204,18 @@ input[type='range']::-moz-range-thumb {
   .swatches button,
   .pick-color {
     width: 30px;
+  }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  :root {
+    --header: 60px;
+  }
+  .sidebar section {
+    padding: 11px 0;
+  }
+  .sidebar .field,
+  .writer-buttons .outline-btn {
+    height: 35px;
   }
 }
 @media (901px <= width <= 1190px), (max-width: 760px) {
@@ -1520,7 +1539,7 @@ input[type='range']::-moz-range-thumb {
   }
 }
 @media (max-width: 540px) {
-  .editor {
+  body:has(.editor) > footer {
     padding-bottom: calc(68px + env(safe-area-inset-bottom));
   }
   .download {
@@ -1551,7 +1570,8 @@ input[type='range']::-moz-range-thumb {
     bottom: 85px;
   }
   .github-prompt {
-    bottom: calc(78px + env(safe-area-inset-bottom));
+    bottom: auto;
+    top: calc(var(--header) + 12px);
   }
   .top .primary {
     font-size: 12px;

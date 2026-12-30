@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Copy, Check } from 'lucide-react'
 import { Header, Modal, PlatformIcon, SearchBox } from '@/components/common'
 import { Button } from '@/components/ui/button'
-import { githubRepo } from '@/lib/github'
+import { feedbackUrl } from '@/lib/github'
 import {
   catalog,
   presets,
@@ -26,7 +26,7 @@ function Request({ close }: { close: () => void }) {
     .filter(Boolean)
     .join('\n')
   const url =
-    (process.env.NEXT_PUBLIC_ISSUE_URL || githubRepo + '/issues/new') +
+    feedbackUrl +
     '?' +
     new URLSearchParams({ title: 'Platform request – ' + app + ' ' + placement, body: text })
   const valid = !!(app.trim() && placement.trim() && (!help || /^https?:\/\/.+/i.test(help)))

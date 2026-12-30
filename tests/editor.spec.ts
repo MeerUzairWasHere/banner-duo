@@ -4,6 +4,14 @@ import sharp from 'sharp'
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const support = (page: Page) => page.getByRole('complementary', { name: 'Support BannerDuo' })
 const repo = 'https://github.com/MeerUzairWasHere/banner-duo'
+function exportEvents(page: Page) {
+  const events: string[] = []
+  page.on('request', (request) => {
+    const event = request.headers()['x-bannerduo-event']
+    if (event?.startsWith('download-') || event === 'share') events.push(event)
+  })
+  return events
+}
 async function load(page: Page, path = '/') {
   await page.goto(path)
   await expect(page.getByText('Fits all views')).toBeVisible()
@@ -39,7 +47,7 @@ test('shows GitHub stars and prompts once after a download across page loads', a
   await expect(support(page)).toHaveCount(0)
 })
 
-test('keeps a zero count visible and the star link usable when GitHub is offline', async ({ page }) => {
+test('keeps a recent zero count visible and drops expired data during outages', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 })
   await page.route('**/api/github-stars', (route) => route.fulfill({ json: { stars: 0 } }))
   await page.goto('/gallery')
@@ -48,9 +56,37 @@ test('keeps a zero count visible and the star link usable when GitHub is offline
   await expect(page.getByRole('link', { name: 'Open editor' })).toBeInViewport()
   await page.route('**/api/github-stars', (route) => route.fulfill({ json: { stars: null } }))
   await load(page)
+  await expect(star).toHaveAccessibleName('Star BannerDuo on GitHub · 0 stars')
+  await expect(star).toHaveAttribute('title', /Last known count/)
+  await page.evaluate(() =>
+    localStorage.setItem(
+      'bannerduo.stars.MeerUzairWasHere/banner-duo',
+      JSON.stringify({ stars: 3, savedAt: 1 }),
+    ),
+  )
+  await load(page)
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('bannerduo.stars.MeerUzairWasHere/banner-duo')))
+    .toBeNull()
   await expect(star).toHaveAccessibleName('Star BannerDuo on GitHub')
   await expect(star).toHaveAttribute('href', repo)
   await expect(star).toBeInViewport()
+})
+
+test('recovers a star count without reloading an open page', async ({ page }) => {
+  let online = false
+  await page.clock.install()
+  await page.route('**/api/github-stars', (route) =>
+    route.fulfill({ json: { stars: online ? 18 : null } }),
+  )
+  const response = page.waitForResponse('**/api/github-stars')
+  await load(page)
+  await response
+  const star = page.getByRole('banner').getByRole('link', { name: /Star BannerDuo on GitHub/ })
+  await expect(star).toHaveAccessibleName('Star BannerDuo on GitHub')
+  online = true
+  await page.clock.fastForward(301000)
+  await expect(star).toHaveAccessibleName('Star BannerDuo on GitHub · 18 stars')
 })
 
 test('pastes five pairs, preserves the third exactly and exports only the original artwork', async ({
@@ -199,6 +235,7 @@ test('warns for overflow and color contrast, supports rtl and emoji, disables em
   await expect(button(page, 'Download PNG')).toBeDisabled()
 })
 test('failed fonts and failed encoding offer recovery', async ({ page }) => {
+  const events = exportEvents(page)
   await page.route('**/lora-*.woff2', (route) => route.abort())
   await load(page)
   await page.locator('#font').selectOption('Lora')
@@ -212,6 +249,7 @@ test('failed fonts and failed encoding offer recovery', async ({ page }) => {
   await button(page, 'Download PNG').click()
   await expect(page.getByText(/Could not create the image/)).toBeVisible()
   await expect(support(page)).toHaveCount(0)
+  expect(events).toEqual([])
 })
 test('narrow screens keep the preview first and expose a save fallback', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 })
@@ -237,6 +275,7 @@ test('narrow screens keep the preview first and expose a save fallback', async (
 })
 
 test('waits for a successful mobile share before prompting', async ({ page }) => {
+  const events = exportEvents(page)
   await page.setViewportSize({ width: 390, height: 844 })
   await page.addInitScript(() => {
     let canceled = true
@@ -254,8 +293,10 @@ test('waits for a successful mobile share before prompting', async ({ page }) =>
   await button(page, 'Download PNG').click()
   await button(page, 'Share or save to photos').click()
   await expect(support(page)).toHaveCount(0)
+  expect(events).toEqual([])
   await button(page, 'Share or save to photos').click()
   await expect(support(page)).toContainText('Banner shared')
+  await expect.poll(() => events).toEqual(['share'])
   await page.locator('#headline').click()
   await expect(support(page)).toHaveCount(0)
 })
@@ -317,6 +358,7 @@ test('tall custom artwork fits a narrow screen without expanding the page', asyn
 })
 
 test('offers an explicit JPG fallback for an oversized illustrated PNG', async ({ page }) => {
+  const events = exportEvents(page)
   await load(page, '/bluesky-profile-banner-maker')
   await expect(page.locator('canvas')).toHaveAttribute('width', '3000')
   await button(page, 'Download PNG').click()
@@ -324,6 +366,7 @@ test('offers an explicit JPG fallback for an oversized illustrated PNG', async (
   const { meta, name } = await save(page, 'Save JPG')
   expect(meta).toMatchObject({ width: 3000, height: 1000, format: 'jpeg' })
   expect(name).toBe('bluesky-profile-3000x1000.jpg')
+  await expect.poll(() => events).toEqual(['download-jpg'])
 })
 
 test('element styles persist, undo, reset and paint the same custom color into the download', async ({

@@ -46,9 +46,7 @@ export function Header({ children }: { children?: ReactNode }) {
             href={href}
             onClick={() => toggle(false)}
             aria-current={
-              (href === '/' ? !['/gallery', '/sizes'].includes(path) : path === href)
-                ? 'page'
-                : undefined
+              path === href || (href === '/' && path.endsWith('-maker')) ? 'page' : undefined
             }
           >
             <Icon size={17} />

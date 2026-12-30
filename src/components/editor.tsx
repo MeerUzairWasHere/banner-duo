@@ -9,6 +9,7 @@ import { useStudio } from '@/lib/studio'
 import { prepare, render, type Result } from '@/lib/render'
 import { download, encode } from '@/lib/download'
 import { shouldPromptAfterExport } from '@/lib/github'
+import { countExport } from '@/lib/usage'
 import { Header, Modal } from './common'
 import { GitHubPrompt } from './github'
 import { Button } from './ui/button'
@@ -17,7 +18,15 @@ import { Sidebar } from './sidebar'
 
 type Painted = { draft: Draft; error: string; result?: Result }
 type Delivery = Awaited<ReturnType<typeof encode>>
-export function Editor({ preset, children }: { preset?: Preset; children?: ReactNode }) {
+export function Editor({
+  preset,
+  intro,
+  children,
+}: {
+  preset?: Preset
+  intro?: ReactNode
+  children?: ReactNode
+}) {
   const { draft, edit, ready, past, undo, future, redo } = useStudio()
   const canvas = useRef<HTMLCanvasElement>(null)
   const [paint, setPaint] = useState<Painted>()
@@ -75,6 +84,7 @@ export function Editor({ preset, children }: { preset?: Preset; children?: React
     return () => clearTimeout(id)
   }, [notice])
   const finishExport = useCallback((file?: File) => {
+    countExport(file?.type)
     const status = file ? 'Download started' : 'Banner shared'
     if (shouldPromptAfterExport()) notify({ githubPrompt: status })
     else notify(file ? status + ' · ' + file.name : status)
@@ -107,6 +117,7 @@ export function Editor({ preset, children }: { preset?: Preset; children?: React
   return (
     <MotionConfig reducedMotion="user">
       <div
+        id="editor"
         className={'editor' + (expanded ? ' is-expanded' : '')}
         onPointerDown={prompting ? () => notify('') : undefined}
       >
@@ -170,6 +181,7 @@ export function Editor({ preset, children }: { preset?: Preset; children?: React
             </Popover.Root>
           </div>
         </Header>
+        {!expanded && intro}
         <div className="desk">
           {!expanded && <Sidebar artwork={canvas} result={result} />}
           <Preview
