@@ -155,12 +155,12 @@ type Props = {
 }
 export default function Preview({ p, canvas, result, error, retry, expanded, toggle }: Props) {
   const { draft, profile, edit } = useStudio()
-  const [chosen, setView] = useState<View>('desktop')
+  const [chosen, setView] = useState<View>('mobile')
   const [safe, guide] = useState(false)
   const [modal, open] = useState<'profile' | 'preset' | 'notes' | null>(null)
   const close = () => open(null)
   const views = Array.from(new Set<View>([...p.views, 'full image']))
-  const view = views.includes(chosen) ? chosen : views[0]
+  const view = views.includes(chosen) ? chosen : views.includes('mobile') ? 'mobile' : views[0]
   const f = frameFor(p, view)
   const a = f.avatar
   const phone = view === 'mobile' || view === 'observed-crop-test'
