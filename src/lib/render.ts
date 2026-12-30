@@ -1,6 +1,6 @@
 import { type Draft, type Preset } from './catalog'
-import { layoutArea, contains, overlapsAvatar, type Rect } from './geometry'
-import { background, contrast, drawArrow, loadDusk } from './painting'
+import { layoutArea, contains, overlapsAvatar, fitElement } from './geometry'
+import { background, contrast, drawElement, loadDusk } from './painting'
 
 type Ctx = CanvasRenderingContext2D
 const rtl = /^[^\p{L}]*[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}]/u
@@ -111,7 +111,7 @@ export function render(canvas: HTMLCanvasElement, d: Draft, p: Preset, picture?:
       height: items.reduce((acc, item) => acc + item.h, 0) + gap,
     }
   }
-  // Fit both lines as a unit. Reduce the decorative arrow before reducing type.
+  // Fit both lines as a unit before placing the optional element.
   const reference = Math.min(safe.h * 0.41, visible.w * 0.08)
   const minSize = Math.min(reference, Math.max(11, reference * 0.39))
   let size = reference * d.scale
@@ -129,24 +129,7 @@ export function render(canvas: HTMLCanvasElement, d: Draft, p: Preset, picture?:
     rowY += item.h + content.gap
     return box
   })
-  const start = Math.min(...boxes.map((b) => b.x))
-  let arrow: Rect | undefined
-  if (d.arrow && !empty) {
-    const limit = Math.min(visible.w * 0.174, visible.h * 0.67, start - visible.x - visible.w * 0.065)
-    for (let width = limit; width >= visible.w * 0.086; width *= 0.85) {
-      const x = start - visible.w * 0.026 - width
-      const box = {
-        x,
-        y: visible.y + visible.h * 0.5 - Math.min(visible.h * 0.27, width * 0.49),
-        w: width,
-        h: width * 0.51,
-      }
-      if (frames.every((f) => contains(f, box) && !overlapsAvatar(f, box))) {
-        arrow = box
-        break
-      }
-    }
-  }
+  const element = fitElement(d, boxes, visible, frames)
   const limitingField =
     !d.headline.trim() || (boxes[1]?.w ?? 0) > (boxes[0]?.w ?? 0) ? 'subline' : 'headline'
   const clipped = boxes.some((b) => !contains(safe, b))
@@ -172,8 +155,8 @@ export function render(canvas: HTMLCanvasElement, d: Draft, p: Preset, picture?:
     if (low) warnings.push('Low contrast. Try a different text color.')
     ctx.fillStyle = d.fg
     content.items.forEach((line, i) => line.draw(boxes[i].x, boxes[i].y))
-    if (arrow) drawArrow(ctx, arrow.x, arrow.y, arrow.w, arrow.h, d.fg)
+    if (element) drawElement(ctx, d, element)
   }
-  return { safe, boxes, arrow, warnings, clipped, empty, size, limitingField }
+  return { safe, boxes, element, warnings, clipped, empty, size, limitingField }
 }
 export type Result = ReturnType<typeof render>

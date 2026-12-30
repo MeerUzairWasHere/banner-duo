@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowUpRight, Heart, Shuffle } from 'lucide-react'
+import { ElementIcon } from '@/components/element-icon'
 import { Header, SearchBox } from '@/components/common'
 import { useStudio } from '@/lib/studio'
 import { design, gallery, swatches, matches, type Idea } from '@/lib/catalog'
@@ -87,17 +88,7 @@ export function Gallery() {
                   onClick={() => apply(i)}
                   aria-label={'Use ' + i.headline}
                 >
-                  {i.arrow !== 'off' && (
-                    <svg viewBox="0 0 160 82" fill="none" aria-hidden>
-                      <path
-                        stroke="currentColor"
-                        strokeWidth="5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M155 31C136 8 93 1 77 22C53 56 103 56 93 30C84 8 31 35 6 75M11 51Q9 64 6 75L32 70"
-                      />
-                    </svg>
-                  )}
+                  {i.arrow !== 'off' && <ElementIcon name={i.element} />}
                   <span style={{ fontSize: scale + 'cqw' }}>
                     <strong>{i.headline}</strong>
                     <span>

@@ -1,4 +1,5 @@
-import { catalog, type Preset, type View } from './catalog'
+import { catalog, type Draft, type Preset, type View } from './catalog'
+import { elementHeight, elements, elementSizes } from './elements'
 export type Rect = { x: number; y: number; w: number; h: number }
 export type Frame = Rect & { avatar?: { x: number; y: number; r: number }; view: View }
 
@@ -90,4 +91,26 @@ export function overlapsAvatar(frame: Frame, b: Rect) {
   return (
     Math.hypot(Math.max(b.x - c.x, c.x - b.x - b.w, 0), Math.max(b.y - c.y, c.y - b.y - b.h, 0)) < c.r
   )
+}
+
+// Fit on the open side of the text first. Changing the decoration never reflows the copy.
+export function fitElement(d: Draft, boxes: Rect[], visible: Rect, frames: Frame[]): Rect | undefined {
+  if (!d.showElement || !boxes.length) return
+  const ratio = elements[d.element].width / elementHeight
+  const gap = visible.w * 0.026
+  const left = Math.min(...boxes.map((b) => b.x)) - gap
+  const right = Math.max(...boxes.map((b) => b.x + b.w)) + gap
+  const target = Math.min(visible.w * 0.089, visible.h * 0.343) * elementSizes[d.elementSize]
+  const minHeight = Math.min(visible.w * 0.044, visible.h * 0.17)
+  const sides = d.align === 'left' ? ['right', 'left'] : ['left', 'right']
+  for (const side of sides) {
+    const room = (side === 'left' ? left - visible.x : visible.x + visible.w - right) - visible.w * 0.039
+    for (let h = Math.min(target, room / ratio); h >= minHeight; h *= 0.85) {
+      const w = h * ratio
+      const x = side === 'left' ? left - w : right
+      const y = visible.y + visible.h * 0.5 - Math.min(visible.h * 0.27, h * 0.96)
+      const box = { x, y, w, h }
+      if (frames.every((f) => contains(f, box) && !overlapsAvatar(f, box))) return box
+    }
+  }
 }

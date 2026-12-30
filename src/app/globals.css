@@ -1670,6 +1670,7 @@ input[type='range']::-moz-range-thumb {
   padding: 0 8% 0 3%;
 }
 .sample svg {
+  height: 9cqw;
   width: 20%;
   margin-right: 1%;
   transition: transform 0.2s;

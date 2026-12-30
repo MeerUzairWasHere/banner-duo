@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { build } from 'esbuild'
-test('24 designs × 40 placements in real canvas including the 168 core combinations', async ({
+test('24 designs and 16 elements × 40 placements including the 168 core combinations', async ({
   page,
 }) => {
   await page.goto('/')
@@ -14,5 +14,5 @@ test('24 designs × 40 placements in real canvas including the 168 core combinat
   })
   await page.addScriptTag({ content: outputFiles[0].text })
   const result = await page.evaluate('Checks.matrix()')
-  expect(result).toEqual({ core: 168, total: 960, errors: [] })
+  expect(result).toEqual({ core: 168, total: 960, elementChecks: 640, errors: [] })
 })

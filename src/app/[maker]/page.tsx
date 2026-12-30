@@ -1,7 +1,17 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import { catalog, presets, pixels, slug, fileType, fileRule, sources, design } from '@/lib/catalog'
+import {
+  catalog,
+  gallery,
+  presets,
+  pixels,
+  slug,
+  fileType,
+  fileRule,
+  sources,
+  design,
+} from '@/lib/catalog'
 import { Editor } from '@/components/editor'
 type Props = { params: Promise<{ maker: string }> }
 export const dynamicParams = false
@@ -57,7 +67,7 @@ export default async function Maker(props: Props) {
         <div>
           <h2>Two-line ideas</h2>
           {[0, 1].map((n) => {
-            const idea = catalog.gallery[(index + n * 5) % catalog.gallery.length]
+            const idea = gallery[(index + n * 5) % gallery.length]
             const { fg, bg } = design(idea)
             return (
               <Link key={n} className="example" style={{ color: fg, background: bg }} href="/gallery">

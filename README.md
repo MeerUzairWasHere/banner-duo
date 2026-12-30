@@ -32,6 +32,7 @@ All public pages are prerendered by Next.js. The standard Vercel Next.js integra
 - Select part of either line and press **B** or Cmd/Ctrl+B to emphasize a phrase. With no selection, **B** toggles the whole line.
 - **Copy prompt** prepares text to paste into your own AI chat. **Paste ideas** expects exactly two lines per suggestion and a blank line between suggestions. Pick a pair to apply it.
 - Switch placements without retyping. The text size slider adjusts the requested scale. Automatic fitting can reduce it to protect the copy. Try a shorter line if the warning persists.
+- In **Style → Element**, select one of eight arrows or eight doodles. Pick S, M or L, flip the drawing horizontally, or choose an independent color. The chain button links the color back to your text. Use the switch to hide an element without losing your selection.
 - **Safe area** shades estimated crop and avatar risks. **Full image** shows the artwork that will be saved. Edit the preview profile with the pencil or camera.
 - Use Cmd/Ctrl+Z to undo or Cmd/Ctrl+Shift+Z to redo. **Reset** can restore the example or delete the local draft and its history. Favorites are managed separately in the gallery.
 
@@ -44,13 +45,13 @@ pnpm check
 
 The check script runs ESLint, TypeScript, Vitest, a production build, and Playwright against a temporary production server on port 3245. Use `pnpm test` for unit tests alone. Run `pnpm build` before running `pnpm test:e2e` separately.
 
-The browser matrix checks font measurements, bounds and avatar intersections for 24 designs across 40 placements, including the 168 core combinations. It also encodes the illustrated example at each destination size. Interaction tests exercise actual saved files, history, local storage, keyboard formatting, blocked clipboard access, font and encoding errors, and mobile layouts.
+The browser matrix checks font measurements, bounds and avatar intersections for 24 designs across 40 placements, including the 168 core combinations. It also checks each of the 16 elements across all 40 placements and encodes the illustrated example at each destination size. Interaction tests exercise actual saved files, history, local storage, keyboard formatting, blocked clipboard access, font and encoding errors, and mobile layouts.
 
 ## Implementation
 
 - Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, Radix UI, Lucide and Motion power the interface. Zustand holds the editor state. Zod validates sizes and persisted drafts.
 - `src/data/catalog.json` contains the versioned catalog, platform sources, gallery, writing template and Teams regression fixture. Research-only entries stay out of the picker. The local copy includes the [Bluesky banner byte limit](https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/actor/profile.json). The [GitHub upload guide](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview) documents its strict limit.
-- `src/lib/geometry.ts` computes device windows and profile masks in export pixels. `render.ts` measures and draws text after fonts load. `painting.ts` draws the scene and arrow. `download.ts` checks dimensions, encodes the same artwork and offers JPG compression when needed. Guides, profile photos and device frames stay outside the canvas.
+- `src/lib/geometry.ts` computes device windows and profile masks in export pixels. `render.ts` measures and draws text after fonts load. `painting.ts` draws the scene and selected element. The vector paths in `elements.ts` are shared by the artwork, gallery and picker. `download.ts` checks dimensions, encodes the same artwork and offers JPG compression when needed. Guides, profile photos and device frames stay outside the canvas.
 - `src/lib/studio.tsx` saves the draft and favorites under `bannerduo.v1` in localStorage. History and preview details, including an optional photo, stay in memory. Copying a prompt requires a click. The app never reads the clipboard in the background.
 - `src/app/[maker]` creates a page per placement. The directory at `/sizes` links to each of these, including [LinkedIn](http://localhost:3000/linkedin-banner-maker) and [Teams](http://localhost:3000/teams-banner-maker).
 - [Artwork notes](docs/artwork.md) describe the optional Dusk illustration and the social sharing preview.

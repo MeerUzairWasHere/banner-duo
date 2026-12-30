@@ -301,7 +301,7 @@ export function Profile({ close }: Props) {
   )
 }
 export function Reset({ close }: Props) {
-  const { edit, clear } = useStudio()
+  const { draft, edit, clear } = useStudio()
   return (
     <Modal
       title="Reset design?"
@@ -320,9 +320,8 @@ export function Reset({ close }: Props) {
         </Button>
         <Button
           onClick={() => {
-            const { headline, subline, boldTop, boldBottom, font, align, scene, bg, fg, arrow, scale } =
-              initialDraft()
-            edit({ headline, subline, boldTop, boldBottom, font, align, scene, bg, fg, arrow, scale })
+            const { presetId, custom, format } = draft
+            edit({ ...initialDraft(), presetId, custom, format })
             close()
           }}
         >

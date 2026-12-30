@@ -4,9 +4,19 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { createStore, useStore } from 'zustand'
 import { z } from 'zod'
 import { type Draft, draftSchema, initialDraft, gallery } from './catalog'
+import { defaultElement } from './elements'
 
 const key = 'bannerduo.v1'
-const savedData = z.object({ draft: draftSchema, favorites: z.array(z.string()) })
+export const savedData = z.object({
+  draft: z.preprocess((value) => {
+    // Existing v1 drafts store only the original arrow switch.
+    if (value && typeof value === 'object' && 'arrow' in value && typeof value.arrow === 'boolean') {
+      return { ...defaultElement, ...value, showElement: value.arrow }
+    }
+    return value
+  }, draftSchema),
+  favorites: z.array(z.string()),
+})
 type Studio = {
   draft: Draft
   past: Draft[]

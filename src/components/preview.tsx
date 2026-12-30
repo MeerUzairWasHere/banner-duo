@@ -326,8 +326,8 @@ export default function Preview({ p, canvas, result, error, retry, expanded, tog
           <button className="estimate" onClick={() => open('notes')}>
             {p.id === 'custom' ? 'Custom size' : 'Estimated preview'} <Info size={14} />
           </button>
-          {draft.arrow && result && !result.arrow && !result.empty && (
-            <span className="muted">Arrow hidden to fit</span>
+          {draft.showElement && result && !result.element && !result.empty && (
+            <span className="muted">Element hidden to fit</span>
           )}
         </div>
         <button

@@ -18,7 +18,7 @@ import {
 } from 'lucide-react'
 import { art, fonts, swatches, themes, type Draft } from '@/lib/catalog'
 import { useStudio } from '@/lib/studio'
-import { Switch } from './ui/switch'
+import { ElementPicker, type ArtworkProps } from './element-picker'
 import { Paste, Prompt, Reset } from './modals'
 
 function TextField({ top = false }: { top?: boolean }) {
@@ -149,7 +149,7 @@ function Backgrounds() {
     </section>
   )
 }
-export function Sidebar() {
+export function Sidebar(props: ArtworkProps) {
   const [modal, set] = useState<'prompt' | 'paste' | 'reset' | null>(null)
   const { draft: d, edit } = useStudio()
   const close = () => set(null)
@@ -267,21 +267,7 @@ export function Sidebar() {
             ))}
           </div>
         </div>
-        <div className="setting">
-          <label htmlFor="arrow">
-            Curved arrow{' '}
-            <svg width="37" height="20" viewBox="0 0 160 82" fill="none" aria-hidden>
-              <path
-                stroke="currentColor"
-                strokeWidth="6.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M155 31C136 8 93 1 77 22C53 56 103 56 93 30C84 8 31 35 6 75M11 51Q9 64 6 75L32 70"
-              />
-            </svg>
-          </label>
-          <Switch id="arrow" checked={d.arrow} onCheckedChange={(arrow) => edit({ arrow })} />
-        </div>
+        <ElementPicker {...props} />
       </section>
       <Backgrounds />
       {modal === 'prompt' && <Prompt close={close} />}

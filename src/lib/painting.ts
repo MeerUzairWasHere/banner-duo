@@ -1,4 +1,6 @@
 import { type Draft } from './catalog'
+import { elementHeight, elements } from './elements'
+import type { Rect } from './geometry'
 
 type Ctx = CanvasRenderingContext2D
 let image: Promise<HTMLImageElement> | undefined
@@ -76,23 +78,21 @@ export function background(ctx: Ctx, d: Draft, picture?: HTMLImageElement) {
   ctx.restore()
 }
 
-export function drawArrow(ctx: Ctx, x: number, y: number, w: number, h: number, color: string) {
+export function drawElement(ctx: Ctx, d: Draft, box: Rect) {
+  const shape = elements[d.element]
   ctx.save()
-  ctx.translate(x, y)
-  ctx.scale(w / 160, h / 82)
-  ctx.beginPath()
-  ctx.moveTo(155, 31)
-  ctx.bezierCurveTo(136, 8, 93, 1, 77, 22)
-  ctx.bezierCurveTo(53, 56, 103, 56, 93, 30)
-  ctx.bezierCurveTo(84, 8, 31, 35, 6, 75)
-  ctx.moveTo(11, 51)
-  ctx.quadraticCurveTo(9, 64, 6, 75)
-  ctx.lineTo(32, 70)
-  ctx.strokeStyle = color
+  ctx.translate(box.x + (d.elementFlip ? box.w : 0), box.y)
+  ctx.scale(((d.elementFlip ? -1 : 1) * box.w) / shape.width, box.h / elementHeight)
+  ctx.strokeStyle = d.elementColor ?? d.fg
   ctx.lineWidth = 4.4
   ctx.lineCap = 'round'
   ctx.lineJoin = 'round'
-  ctx.stroke()
+  ctx.setLineDash(shape.dash ?? [])
+  ctx.stroke(new Path2D(shape.path))
+  if (shape.solid) {
+    ctx.setLineDash([])
+    ctx.stroke(new Path2D(shape.solid))
+  }
   ctx.restore()
 }
 export function contrast(fg: string, bg: string) {

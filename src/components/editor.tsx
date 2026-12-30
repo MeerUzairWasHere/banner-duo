@@ -157,7 +157,7 @@ export function Editor({ preset, children }: { preset?: Preset; children?: React
           </div>
         </Header>
         <div className="desk">
-          {!expanded && <Sidebar />}
+          {!expanded && <Sidebar artwork={canvas} result={result} />}
           <Preview
             p={p}
             canvas={canvas}

@@ -14,7 +14,7 @@ import {
   sources,
 } from '../src/lib/catalog'
 import { contains, frameFor, layoutArea, overlapsAvatar } from '../src/lib/geometry'
-import { createStudio } from '../src/lib/studio'
+import { createStudio, savedData } from '../src/lib/studio'
 import { contrast } from '../src/lib/painting'
 
 describe('catalog', () => {
@@ -104,3 +104,17 @@ it('groups typing and makes switching placement, remixing and deletions predicta
     favorites: ['idea-01'],
   })
 })
+
+it.each([true, false])(
+  'upgrades the original arrow setting (%s) without losing a saved draft',
+  (arrow) => {
+    const draft: Record<string, unknown> = { ...initialDraft(), headline: 'Previous draft', arrow }
+    for (const key of ['element', 'showElement', 'elementFlip', 'elementSize', 'elementColor'])
+      delete draft[key]
+    const saved = savedData.parse({ draft, favorites: ['idea-01'] })
+    expect(saved).toEqual({
+      draft: { ...initialDraft(), headline: 'Previous draft', showElement: arrow },
+      favorites: ['idea-01'],
+    })
+  },
+)
