@@ -1,0 +1,1596 @@
+{
+  "name": "BannerDuo",
+  "selectedDomain": "bannerduo.com",
+  "proposedTagline": "Two lines. One impression.",
+  "state": "planning data, not production-validated presets",
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-30",
+  "scope": "40 planned sizes plus custom dimensions. Provider recommendations describe uploads. Device simulations still require screenshot checks.",
+  "legend": {
+    "standard": "Platform-specified size or processing target.",
+    "recommended": "Provider recommendation.",
+    "minimum": "Published minimum selected as the export size.",
+    "example": "Provider example meeting its stated ratio.",
+    "guide": "Third-party recommendation or community post. Validate before promoting.",
+    "derived": "Product default based on partial provider guidance. Validate before promoting."
+  },
+  "notes": [
+    "All dimensions use width then height in pixels.",
+    "Use the first source key as the primary reference. Additional keys give context.",
+    "A missing upload limit or preview mask is unknown. Validate during release testing.",
+    "A target size is a soft goal. A published fileLimitMB is inclusive unless the limitRule says under.",
+    "The preferred format is a proposed default. Confirm accepted formats for each destination before release.",
+    "Placeholders are filled by the website before copying. No external AI service is needed for editing or downloading."
+  ],
+  "presets": [
+    {
+      "id": "linkedin-profile",
+      "placement": "LinkedIn profile",
+      "phase": "first",
+      "exportPx": {
+        "width": 1584,
+        "height": 396
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "lip"
+      ],
+      "sourceLabel": "LinkedIn",
+      "previewNote": "Allow for the profile photo on the left.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "fileLimitMB": 8,
+      "limitRule": "under"
+    },
+    {
+      "id": "linkedin-page",
+      "placement": "LinkedIn Page",
+      "phase": "first",
+      "exportPx": {
+        "width": 1512,
+        "height": 256
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "lic"
+      ],
+      "sourceLabel": "LinkedIn",
+      "previewNote": "Keep text clear of logo and edges.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "fileLimitMB": 3
+    },
+    {
+      "id": "teams-storyline",
+      "placement": "Teams Storyline",
+      "phase": "first",
+      "exportPx": {
+        "width": 680,
+        "height": 275
+      },
+      "sizeBasis": "standard",
+      "sourceKeys": [
+        "teams"
+      ],
+      "sourceLabel": "Microsoft",
+      "previewNote": "Check Viva licensing and tenant access.",
+      "previewStatus": "legacy-mobile-sample-only",
+      "views": [
+        "desktop",
+        "mobile",
+        "observed-crop-test"
+      ],
+      "preferredFormat": "png",
+      "fileLimitMB": 20,
+      "aliases": [
+        "Microsoft Teams",
+        "Viva Engage Storyline"
+      ],
+      "access": "Cover changes require an eligible Viva licence and tenant settings."
+    },
+    {
+      "id": "facebook-profile",
+      "placement": "Facebook profile",
+      "phase": "first",
+      "exportPx": {
+        "width": 851,
+        "height": 315
+      },
+      "sizeBasis": "guide",
+      "sourceKeys": [
+        "fbp"
+      ],
+      "sourceLabel": "Hootsuite",
+      "previewNote": "Check avatar position on both devices.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "testFramePx": [
+        [
+          820,
+          312
+        ],
+        [
+          640,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "facebook-page",
+      "placement": "Facebook Page",
+      "phase": "first",
+      "exportPx": {
+        "width": 851,
+        "height": 315
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "fbpage",
+        "fbp"
+      ],
+      "sourceLabel": "Meta",
+      "previewNote": "Try sRGB JPEG under 100 KB.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "jpeg",
+      "minPx": [
+        400,
+        150
+      ],
+      "targetKB": 100,
+      "testFramePx": [
+        [
+          820,
+          312
+        ],
+        [
+          640,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "x-header",
+      "placement": "X profile",
+      "phase": "first",
+      "exportPx": {
+        "width": 1500,
+        "height": 500
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "x"
+      ],
+      "sourceLabel": "X",
+      "previewNote": "Allow 60 px at top and bottom.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "aliases": [
+        "Twitter"
+      ],
+      "cropRiskPx": {
+        "top": 60,
+        "bottom": 60
+      }
+    },
+    {
+      "id": "youtube-channel",
+      "placement": "YouTube channel",
+      "phase": "first",
+      "exportPx": {
+        "width": 2560,
+        "height": 1440
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "yt"
+      ],
+      "sourceLabel": "YouTube",
+      "previewNote": "Check the central strip on mobile.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile",
+        "TV"
+      ],
+      "preferredFormat": "png",
+      "minPx": [
+        2048,
+        1152
+      ],
+      "fileLimitMB": 6,
+      "centerSafeArea": {
+        "atCanvasPx": [
+          2048,
+          1152
+        ],
+        "sizePx": [
+          1235,
+          338
+        ],
+        "policy": "Scale proportionally, round inward and keep text inside."
+      }
+    },
+    {
+      "id": "discord-profile",
+      "placement": "Discord profile",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 680,
+        "height": 240
+      },
+      "sizeBasis": "minimum",
+      "sourceKeys": [
+        "discord"
+      ],
+      "sourceLabel": "Discord",
+      "previewNote": "Image banners require Nitro.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "fileLimitMB": 10,
+      "limitRule": "under",
+      "minPx": [
+        680,
+        240
+      ]
+    },
+    {
+      "id": "mastodon-profile",
+      "placement": "Mastodon profile",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 1500,
+        "height": 500
+      },
+      "sizeBasis": "standard",
+      "sourceKeys": [
+        "masto"
+      ],
+      "sourceLabel": "Mastodon",
+      "previewNote": "Server resizes the header. Check cards.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "fileLimitMB": 2
+    },
+    {
+      "id": "bluesky-profile",
+      "placement": "Bluesky profile",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 3000,
+        "height": 1000
+      },
+      "sizeBasis": "guide",
+      "sourceKeys": [
+        "bsky",
+        "bskyLimits"
+      ],
+      "sourceLabel": "Sprout",
+      "previewNote": "Test the 3:1 crop on both views.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "fileLimitMB": 1,
+      "targetKB": 950
+    },
+    {
+      "id": "whatsapp-business",
+      "placement": "WhatsApp Business",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 1920,
+        "height": 1080
+      },
+      "sizeBasis": "guide",
+      "sourceKeys": [
+        "wac",
+        "wa"
+      ],
+      "sourceLabel": "Flaxxa",
+      "previewNote": "Business cover. Confirm in the app.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "mobile",
+        "full image"
+      ],
+      "preferredFormat": "png"
+    },
+    {
+      "id": "pinterest-business",
+      "placement": "Pinterest Business",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 1600,
+        "height": 900
+      },
+      "sizeBasis": "derived",
+      "sourceKeys": [
+        "pin"
+      ],
+      "sourceLabel": "Pinterest",
+      "previewNote": "Double the 800 x 450 minimum.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "minPx": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "behance-profile",
+      "placement": "Behance profile",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 3200,
+        "height": 410
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "beh"
+      ],
+      "sourceLabel": "Behance",
+      "previewNote": "Use compact type on a shallow strip.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png"
+    },
+    {
+      "id": "tumblr-header",
+      "placement": "Tumblr blog",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 2048,
+        "height": 1152
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "tum"
+      ],
+      "sourceLabel": "Tumblr",
+      "previewNote": "Check the theme and avatar overlap.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "fileLimitMB": 10
+    },
+    {
+      "id": "linkedin-group",
+      "placement": "LinkedIn group",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 1776,
+        "height": 444
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "lig"
+      ],
+      "sourceLabel": "LinkedIn",
+      "previewNote": "Only group owners can change it.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png"
+    },
+    {
+      "id": "linkedin-event",
+      "placement": "LinkedIn event",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 1280,
+        "height": 720
+      },
+      "sizeBasis": "example",
+      "sourceKeys": [
+        "lie"
+      ],
+      "sourceLabel": "LinkedIn",
+      "previewNote": "Use 16:9 with width at least 480 px.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "minPx": [
+        480,
+        270
+      ]
+    },
+    {
+      "id": "facebook-group",
+      "placement": "Facebook group",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 1640,
+        "height": 856
+      },
+      "sizeBasis": "guide",
+      "sourceKeys": [
+        "fbg"
+      ],
+      "sourceLabel": "Adobe",
+      "previewNote": "Protect the middle from edge crops.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png"
+    },
+    {
+      "id": "facebook-event",
+      "placement": "Facebook event",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 1920,
+        "height": 1005
+      },
+      "sizeBasis": "guide",
+      "sourceKeys": [
+        "fbe",
+        "fbe2"
+      ],
+      "sourceLabel": "Sprout",
+      "previewNote": "Test the event page and feed card.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "alternatePx": [
+        1200,
+        628
+      ]
+    },
+    {
+      "id": "viva-community",
+      "placement": "Viva Engage community",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 1400,
+        "height": 524
+      },
+      "sizeBasis": "standard",
+      "sourceKeys": [
+        "viva"
+      ],
+      "sourceLabel": "Microsoft",
+      "previewNote": "700 x 262 is also supported.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "alternatePx": [
+        700,
+        262
+      ],
+      "fileLimitMB": 20
+    },
+    {
+      "id": "reddit-community",
+      "placement": "Reddit community",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 1080,
+        "height": 128
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "rd"
+      ],
+      "sourceLabel": "Reddit",
+      "previewNote": "Desktop minimum is 1072 x 128.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "minimumByDevice": {
+        "desktop": [
+          1072,
+          128
+        ],
+        "mobile": [
+          1080,
+          128
+        ]
+      }
+    },
+    {
+      "id": "meetup-group",
+      "placement": "Meetup group",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 1200,
+        "height": 675
+      },
+      "sizeBasis": "minimum",
+      "sourceKeys": [
+        "meet"
+      ],
+      "sourceLabel": "Meetup",
+      "previewNote": "Check the full 16:9 frame.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "minPx": [
+        1200,
+        675
+      ],
+      "fileLimitMB": 10
+    },
+    {
+      "id": "eventbrite-event",
+      "placement": "Eventbrite listing",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 2160,
+        "height": 1080
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "ev"
+      ],
+      "sourceLabel": "Eventbrite",
+      "previewNote": "Check both listing and event previews.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png"
+    },
+    {
+      "id": "twitch-profile",
+      "placement": "Twitch channel",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 1200,
+        "height": 480
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "tw"
+      ],
+      "sourceLabel": "Twitch",
+      "previewNote": "Favor the left as the browser widens.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "fileLimitMB": 10
+    },
+    {
+      "id": "kick-banner",
+      "placement": "KICK channel",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 1280,
+        "height": 700
+      },
+      "sizeBasis": "minimum",
+      "sourceKeys": [
+        "kick"
+      ],
+      "sourceLabel": "KICK",
+      "previewNote": "Test the channel page while offline.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "fileLimitMB": 4,
+      "minPx": [
+        1280,
+        700
+      ]
+    },
+    {
+      "id": "kick-offline",
+      "placement": "KICK offline screen",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 1920,
+        "height": 1080
+      },
+      "sizeBasis": "standard",
+      "sourceKeys": [
+        "kick"
+      ],
+      "sourceLabel": "KICK",
+      "previewNote": "Separate full player image.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "fileLimitMB": 4
+    },
+    {
+      "id": "substack-profile",
+      "placement": "Substack profile",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 1344,
+        "height": 256
+      },
+      "sizeBasis": "minimum",
+      "sourceKeys": [
+        "sub"
+      ],
+      "sourceLabel": "Substack",
+      "previewNote": "Test wordmark use on the site.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "minPx": [
+        1344,
+        256
+      ]
+    },
+    {
+      "id": "substack-email",
+      "placement": "Substack email",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 1100,
+        "height": 220
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "subemail"
+      ],
+      "sourceLabel": "Substack",
+      "previewNote": "Use PNG. Check email on a phone.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png"
+    },
+    {
+      "id": "kofi-page",
+      "placement": "Ko-fi page",
+      "phase": "expansion",
+      "exportPx": {
+        "width": 1200,
+        "height": 400
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "ko"
+      ],
+      "sourceLabel": "Ko-fi",
+      "previewNote": "Keep both lines away from edges.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "fileLimitMB": 8,
+      "limitRule": "under"
+    },
+    {
+      "id": "github-repo",
+      "placement": "GitHub repo preview",
+      "phase": "related",
+      "exportPx": {
+        "width": 1280,
+        "height": 640
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "gh"
+      ],
+      "sourceLabel": "GitHub",
+      "previewNote": "Social card shared from a repository.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "fileLimitMB": 1,
+      "limitRule": "under"
+    },
+    {
+      "id": "google-forms",
+      "placement": "Google Forms header",
+      "phase": "related",
+      "exportPx": {
+        "width": 1600,
+        "height": 400
+      },
+      "sizeBasis": "guide",
+      "sourceKeys": [
+        "gf"
+      ],
+      "sourceLabel": "Google forum",
+      "previewNote": "Check the form theme and crop.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png"
+    },
+    {
+      "id": "google-classroom",
+      "placement": "Classroom banner",
+      "phase": "related",
+      "exportPx": {
+        "width": 1600,
+        "height": 400
+      },
+      "sizeBasis": "guide",
+      "sourceKeys": [
+        "gc"
+      ],
+      "sourceLabel": "Google forum",
+      "previewNote": "Allow room for the class name.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "aliases": [
+        "Google Classroom"
+      ]
+    },
+    {
+      "id": "notion-cover",
+      "placement": "Notion page",
+      "phase": "related",
+      "exportPx": {
+        "width": 1500,
+        "height": 600
+      },
+      "sizeBasis": "derived",
+      "sourceKeys": [
+        "note"
+      ],
+      "sourceLabel": "Notion",
+      "previewNote": "Width guidance only. Height varies.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "suggestedMinWidthPx": 1500
+    },
+    {
+      "id": "etsy-big",
+      "placement": "Etsy big banner",
+      "phase": "related",
+      "exportPx": {
+        "width": 1600,
+        "height": 400
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "et"
+      ],
+      "sourceLabel": "Etsy",
+      "previewNote": "Minimum 1200 x 300.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "minPx": [
+        1200,
+        300
+      ]
+    },
+    {
+      "id": "etsy-mini",
+      "placement": "Etsy mini banner",
+      "phase": "related",
+      "exportPx": {
+        "width": 1600,
+        "height": 213
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "et"
+      ],
+      "sourceLabel": "Etsy",
+      "previewNote": "Minimum 1200 x 160.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "minPx": [
+        1200,
+        160
+      ]
+    },
+    {
+      "id": "etsy-receipt",
+      "placement": "Etsy receipt",
+      "phase": "related",
+      "exportPx": {
+        "width": 760,
+        "height": 100
+      },
+      "sizeBasis": "minimum",
+      "sourceKeys": [
+        "et"
+      ],
+      "sourceLabel": "Etsy",
+      "previewNote": "Order receipt banner only.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "minPx": [
+        760,
+        100
+      ]
+    },
+    {
+      "id": "etsy-carousel",
+      "placement": "Etsy carousel",
+      "phase": "related",
+      "exportPx": {
+        "width": 1200,
+        "height": 300
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "et"
+      ],
+      "sourceLabel": "Etsy",
+      "previewNote": "One slide per download.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png"
+    },
+    {
+      "id": "gumroad-product",
+      "placement": "Gumroad product",
+      "phase": "related",
+      "exportPx": {
+        "width": 1280,
+        "height": 720
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "gum"
+      ],
+      "sourceLabel": "Gumroad",
+      "previewNote": "Check the product page and card.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png"
+    },
+    {
+      "id": "ebay-store",
+      "placement": "eBay store",
+      "phase": "related",
+      "exportPx": {
+        "width": 1280,
+        "height": 290
+      },
+      "sizeBasis": "standard",
+      "sourceKeys": [
+        "ebay"
+      ],
+      "sourceLabel": "eBay",
+      "previewNote": "Use the store billboard area.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "fileLimitMB": 12,
+      "limitRule": "under"
+    },
+    {
+      "id": "fiverr-gig",
+      "placement": "Fiverr gig",
+      "phase": "related",
+      "exportPx": {
+        "width": 1280,
+        "height": 769
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "fiverr"
+      ],
+      "sourceLabel": "Fiverr",
+      "previewNote": "Limit the image to ten words.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "maxWords": 10,
+      "minPx": [
+        712,
+        430
+      ],
+      "maxPx": [
+        4000,
+        2416
+      ]
+    },
+    {
+      "id": "linkedin-life",
+      "placement": "LinkedIn Life tab",
+      "phase": "related",
+      "exportPx": {
+        "width": 1128,
+        "height": 376
+      },
+      "sizeBasis": "recommended",
+      "sourceKeys": [
+        "lic"
+      ],
+      "sourceLabel": "LinkedIn",
+      "previewNote": "Main image for Career Pages.",
+      "previewStatus": "needs-device-check",
+      "views": [
+        "desktop",
+        "mobile"
+      ],
+      "preferredFormat": "png",
+      "fileLimitMB": 3
+    }
+  ],
+  "customSize": {
+    "title": "Custom size",
+    "input": "Two positive whole numbers in pixels",
+    "preview": "Full image only unless a manual crop is supplied.",
+    "proposedLimits": {
+      "shortestEdgePx": 64,
+      "longestEdgePx": 8192,
+      "maxPixels": 16000000
+    }
+  },
+  "researchQueue": [
+    {
+      "placement": "Discord server",
+      "sizeReferenceOnlyPx": "960 x 540",
+      "sourceKey": "dcs",
+      "sourceLabel": "Discord",
+      "reason": "Discord advises against text on this background.",
+      "enabled": false
+    },
+    {
+      "placement": "SoundCloud profile",
+      "sizeReferenceOnlyPx": "2480 x 520",
+      "sourceKey": "sc",
+      "sourceLabel": "SoundCloud",
+      "reason": "Mobile crops make lettering unreliable.",
+      "enabled": false
+    },
+    {
+      "placement": "Patreon creator",
+      "sizeReferenceOnlyPx": "2500 x 1000",
+      "sourceKey": "pt",
+      "sourceLabel": "Patreon",
+      "reason": "The left side carries page details. Avoid text.",
+      "enabled": false
+    },
+    {
+      "placement": "Spotify artist",
+      "sizeReferenceOnlyPx": "2660 x 1140",
+      "sourceKey": "sp",
+      "sourceLabel": "Spotify",
+      "reason": "Artist image guidance excludes text.",
+      "enabled": false
+    },
+    {
+      "placement": "Flickr cover",
+      "sizeReferenceOnlyPx": null,
+      "sourceKey": "fl",
+      "sourceLabel": "Flickr",
+      "reason": "No single preferred size. Allow custom JPG.",
+      "enabled": false
+    },
+    {
+      "placement": "Medium profile",
+      "sizeReferenceOnlyPx": null,
+      "sourceKey": "me",
+      "sourceLabel": "Medium",
+      "reason": "Check the selected header layout before sizing.",
+      "enabled": false
+    },
+    {
+      "placement": "Teams Free community",
+      "sizeReferenceOnlyPx": null,
+      "sourceKey": "tfree",
+      "sourceLabel": "Microsoft",
+      "reason": "Check the banner picker for custom uploads.",
+      "enabled": false
+    },
+    {
+      "placement": "Instagram Reel",
+      "sizeReferenceOnlyPx": null,
+      "sourceKey": "ig",
+      "sourceLabel": "Reel guide",
+      "reason": "Plan a separate vertical video cover workflow.",
+      "enabled": false
+    },
+    {
+      "placement": "TikTok video",
+      "sizeReferenceOnlyPx": null,
+      "sourceKey": "tt",
+      "sourceLabel": "TikTok",
+      "reason": "The cover workflow selects a frame from a video.",
+      "enabled": false
+    },
+    {
+      "placement": "Vimeo profile",
+      "sizeReferenceOnlyPx": null,
+      "sourceKey": "vimeo",
+      "sourceLabel": "Vimeo",
+      "reason": "The featured cover is a video.",
+      "enabled": false
+    }
+  ],
+  "regressionFixtures": [
+    {
+      "id": "teams-legacy-screenshot",
+      "presetId": "teams-storyline",
+      "source": "Anonymized geometry from the supplied mobile example. This is a stress test, not a Microsoft specification.",
+      "inputPx": [
+        1600,
+        600
+      ],
+      "scaledPx": [
+        978,
+        367
+      ],
+      "viewportPx": [
+        651,
+        245
+      ],
+      "cropAnchor": "center",
+      "avatarInViewport": {
+        "center": [
+          101,
+          202
+        ],
+        "radius": 72
+      },
+      "failingDesign": "Original right aligned artwork loses the parentheses and the final period.",
+      "passingDesign": "Inset lettering and arrow, with both lines clear of the avatar.",
+      "useForNewPreset": "Remeasure the 680 x 275 upload on a real device before marking its preview tested."
+    }
+  ],
+  "copyPrompt": {
+    "button": "Copy prompt",
+    "pasteButton": "Paste ideas",
+    "inputs": [
+      "placement",
+      "role",
+      "topic",
+      "tone",
+      "language"
+    ],
+    "defaults": {
+      "placement": "LinkedIn personal profile",
+      "role": "AI engineer",
+      "topic": "self-attention",
+      "tone": "playful",
+      "language": "English"
+    },
+    "template": "Write 5 original, two-line banner ideas for {{placement}}.\nMy role is {{role}}. My topic is {{topic}}.\nWrite in {{language}} with a {{tone}} tone.\nMake the first line a short hook, ideally under 22 characters.\nMake the second line a payoff, ideally under 36 characters.\nConnect the two lines with a specific detail or clever twist. Vary the ideas.\nUse plain text. Give each idea exactly two lines and leave one blank line between ideas.\nSkip numbering, labels, quotes, hashtags, Markdown and commentary.",
+    "paste": "Split plain text on blank lines, then require two nonempty lines per option. Show previews. Keep malformed text editable. Never apply a pair without selection.",
+    "exampleResult": "self.attention()\na little self-promotion."
+  },
+  "palettes": {
+    "charcoal": [
+      "#1A1F22",
+      "#FFFFFF"
+    ],
+    "indigo": [
+      "#2F2885",
+      "#FAF7FF"
+    ],
+    "cream": [
+      "#FAF2DD",
+      "#222823"
+    ],
+    "green": [
+      "#053F38",
+      "#DBF4BF"
+    ]
+  },
+  "gallery": [
+    {
+      "id": "idea-01",
+      "category": "Developers",
+      "headline": "<em>",
+      "subline": "pay attention.",
+      "boldSuffix": "attention.",
+      "style": "charcoal",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-02",
+      "category": "Developers",
+      "headline": "git blame",
+      "subline": "it was me.",
+      "boldSuffix": "me.",
+      "style": "indigo",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-03",
+      "category": "Developers",
+      "headline": "<br>",
+      "subline": "take a break.",
+      "boldSuffix": "break.",
+      "style": "cream",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-04",
+      "category": "Developers",
+      "headline": "localhost",
+      "subline": "where it all started.",
+      "boldSuffix": "started.",
+      "style": "green",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-05",
+      "category": "AI",
+      "headline": "self.attention()",
+      "subline": "a little self-promotion.",
+      "boldSuffix": "self-promotion.",
+      "style": "charcoal",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-06",
+      "category": "AI",
+      "headline": "import intelligence",
+      "subline": "some of it artificial.",
+      "boldSuffix": "artificial.",
+      "style": "indigo",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-07",
+      "category": "AI",
+      "headline": "human in the loop",
+      "subline": "still asking why.",
+      "boldSuffix": "why.",
+      "style": "cream",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-08",
+      "category": "AI",
+      "headline": "context window",
+      "subline": "open to new ideas.",
+      "boldSuffix": "new ideas.",
+      "style": "green",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-09",
+      "category": "Quality",
+      "headline": "works locally",
+      "subline": "let’s meet in production.",
+      "boldSuffix": "production.",
+      "style": "cream",
+      "arrow": "off"
+    },
+    {
+      "id": "idea-10",
+      "category": "Quality",
+      "headline": "one more test",
+      "subline": "famous last words.",
+      "boldSuffix": "last words.",
+      "style": "indigo",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-11",
+      "category": "Quality",
+      "headline": "edge case",
+      "subline": "my favorite place to look.",
+      "boldSuffix": "to look.",
+      "style": "cream",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-12",
+      "category": "Quality",
+      "headline": "steps to reproduce",
+      "subline": "start by sharing your screen.",
+      "boldSuffix": "your screen.",
+      "style": "green",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-13",
+      "category": "Founders",
+      "headline": "first customer",
+      "subline": "still in my contacts.",
+      "boldSuffix": "contacts.",
+      "style": "green",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-14",
+      "category": "Founders",
+      "headline": "v1.0",
+      "subline": "some assembly required.",
+      "boldSuffix": "required.",
+      "style": "indigo",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-15",
+      "category": "Founders",
+      "headline": "launch day",
+      "subline": "the start of listening.",
+      "boldSuffix": "listening.",
+      "style": "cream",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-16",
+      "category": "Founders",
+      "headline": "open for feedback",
+      "subline": "especially the awkward kind.",
+      "boldSuffix": "awkward kind.",
+      "style": "green",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-17",
+      "category": "Design",
+      "headline": "white space",
+      "subline": "room to think.",
+      "boldSuffix": "think.",
+      "style": "charcoal",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-18",
+      "category": "Design",
+      "headline": "final_final",
+      "subline": "now in revision twelve.",
+      "boldSuffix": "twelve.",
+      "style": "indigo",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-19",
+      "category": "Design",
+      "headline": "one pixel",
+      "subline": "yes, I noticed.",
+      "boldSuffix": "noticed.",
+      "style": "cream",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-20",
+      "category": "Design",
+      "headline": "in plain sight",
+      "subline": "that’s where the button goes.",
+      "boldSuffix": "button goes.",
+      "style": "green",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-21",
+      "category": "Everyday",
+      "headline": "out of office",
+      "subline": "somewhere with better coffee.",
+      "boldSuffix": "better coffee.",
+      "style": "indigo",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-22",
+      "category": "Everyday",
+      "headline": "work in progress",
+      "subline": "nicely on schedule.",
+      "boldSuffix": "on schedule.",
+      "style": "indigo",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-23",
+      "category": "Everyday",
+      "headline": "say hello",
+      "subline": "I read the small print.",
+      "boldSuffix": "small print.",
+      "style": "cream",
+      "arrow": "auto"
+    },
+    {
+      "id": "idea-24",
+      "category": "Everyday",
+      "headline": "open to work",
+      "subline": "and good coffee.",
+      "boldSuffix": "good coffee.",
+      "style": "green",
+      "arrow": "auto"
+    }
+  ],
+  "sources": {
+    "lip": {
+      "name": "Add or change the cover image on your profile | LinkedIn Help",
+      "url": "https://www.linkedin.com/help/linkedin/answer/a568217"
+    },
+    "lic": {
+      "name": "Image specifications for your LinkedIn Pages and Career Pages | LinkedIn Help",
+      "url": "https://www.linkedin.com/help/linkedin/answer/a563309/image-specifications-for-your-linkedin-pages-and-career-pages?lang=en"
+    },
+    "teams": {
+      "name": "Storylines in Viva Engage | Microsoft Support",
+      "url": "https://support.microsoft.com/en-gb/viva/engage/storylines-in-viva-engage"
+    },
+    "fbp": {
+      "name": "Social media image sizes for all networks [December 2026]",
+      "url": "https://blog.hootsuite.com/social-media-image-sizes-guide/"
+    },
+    "fbpage": {
+      "name": "Build a presence on Facebook | Meta for Business",
+      "url": "https://en-gb.facebook.com/business/learn/lessons/facebook-creator-page"
+    },
+    "x": {
+      "name": "Help with uploading a profile photo | X Help Center",
+      "url": "https://help.x.com/en/managing-your-account/common-issues-when-uploading-profile-photo"
+    },
+    "yt": {
+      "name": "Manage your channel branding - Android phone & tablet - YouTube Help",
+      "url": "https://support.google.com/youtube/answer/10456525?co=GENIE.Platform%3DAndroid&hl=en"
+    },
+    "discord": {
+      "name": "Custom Profiles – Discord",
+      "url": "https://support.discord.com/hc/en-us/articles/4403147417623-Custom-Profiles"
+    },
+    "masto": {
+      "name": "Setting up your profile - Mastodon documentation",
+      "url": "https://docs.joinmastodon.org/user/profile/"
+    },
+    "bskyLimits": {
+      "name": "Bluesky profile schema · banner formats and file limit",
+      "url": "https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/actor/profile.json"
+    },
+    "bsky": {
+      "name": "The Ultimate 2026 Social Media Image Sizes Guide | Sprout Social",
+      "url": "https://sproutsocial.com/insights/social-media-image-sizes-guide/"
+    },
+    "wa": {
+      "name": "How to edit your business profile | WhatsApp Help Center",
+      "url": "https://faq.whatsapp.com/665179381840568/?cms_platform=iphone"
+    },
+    "wac": {
+      "name": "WhatsApp Business Cover Photo and Profile Photo Size… - Flaxxa",
+      "url": "https://flaxxa.com/guides/wapi-whatsapp-business-profile-photo-size"
+    },
+    "pin": {
+      "name": "Add a profile cover | Pinterest Business help",
+      "url": "https://help.pinterest.com/en/business/article/personalize-your-profile"
+    },
+    "beh": {
+      "name": "Guide: Profile Banner – Behance Helpcenter",
+      "url": "https://help.behance.net/hc/en-us/articles/360015540594-Guide-Profile-Banner"
+    },
+    "tum": {
+      "name": "Image & GIF troubleshooting – Tumblr Help Center",
+      "url": "https://help.tumblr.com/knowledge-base/image-gif-troubleshooting/"
+    },
+    "lig": {
+      "name": "Add or edit a group cover image | LinkedIn Help",
+      "url": "https://www.linkedin.com/help/linkedin/answer/a545534"
+    },
+    "lie": {
+      "name": "Create a LinkedIn Event | LinkedIn Help",
+      "url": "https://www.linkedin.com/help/linkedin/answer/a554183"
+    },
+    "fbg": {
+      "name": "Facebook Image Sizes | Adobe Express",
+      "url": "https://www.adobe.com/express/discover/sizes/facebook"
+    },
+    "fbe": {
+      "name": "Facebook Event Photo Size & Dimensions Guide | Sprout Social",
+      "url": "https://sproutsocial.com/insights/facebook-event-cover-photos/"
+    },
+    "fbe2": {
+      "name": "Facebook Image Sizes | Adobe Express",
+      "url": "https://www.adobe.com/express/discover/sizes/facebook"
+    },
+    "viva": {
+      "name": "Manage a community in Viva Engage | Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/viva/engage/manage-a-community-in-viva-engage"
+    },
+    "rd": {
+      "name": "Banner – Reddit Help",
+      "url": "https://support.reddithelp.com/hc/en-us/articles/15484339588884-Banner"
+    },
+    "meet": {
+      "name": "How to set and change a group's cover photo – Meetup",
+      "url": "https://help.meetup.com/hc/en-us/articles/39287743789325-How-to-set-and-change-a-group-s-cover-photo"
+    },
+    "ev": {
+      "name": "Tips and Tools for Listing and Marketing Your Event - Eventbrite Blog",
+      "url": "https://www.eventbrite.com/blog/eventbrite-listing-marketing-tools-tips/"
+    },
+    "tw": {
+      "name": "Channel Page Setup",
+      "url": "https://help.twitch.tv/s/article/channel-page-setup?language=en_US&sfdcIFrameOrigin=null"
+    },
+    "kick": {
+      "name": "How to update your profile | Kick.com Help Center",
+      "url": "https://help.kick.com/en/articles/7120563-how-to-update-your-profile"
+    },
+    "sub": {
+      "name": "How do I edit my profile theme on Substack? – Substack, Inc",
+      "url": "https://support.substack.com/hc/en-us/articles/39349643715860-How-do-I-edit-my-profile-theme-on-Substack"
+    },
+    "subemail": {
+      "name": "How do I edit email headers and footers on Substack? – Substack, Inc",
+      "url": "https://support.substack.com/hc/en-us/articles/360056142311-How-do-I-edit-email-headers-and-footers-on-Substack"
+    },
+    "ko": {
+      "name": "Make your page stand out with a cover image – Ko-fi Help",
+      "url": "https://help.ko-fi.com/hc/en-us/articles/360004243378-Make-your-page-stand-out-with-a-cover-image"
+    },
+    "gh": {
+      "name": "Customizing your repository's social media preview - GitHub Docs",
+      "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview"
+    },
+    "gf": {
+      "name": "Size of header image in Google Forms - Google Docs Editors Community",
+      "url": "https://support.google.com/docs/thread/6576201/size-of-header-image-in-google-forms?hl=en"
+    },
+    "gc": {
+      "name": "What are the Google Classroom banner dimensions? I need both, for:laptop/PC and mobile version - Google Classroom Community",
+      "url": "https://support.google.com/edu/classroom/thread/392275308?hl=en"
+    },
+    "note": {
+      "name": "Style & customize your Notion page | Notion Help",
+      "url": "https://www.notion.com/help/customize-and-style-your-content"
+    },
+    "et": {
+      "name": "Requirements and Best Practices for Images in Your Etsy Shop – Etsy",
+      "url": "https://help.etsy.com/hc/en-gb/articles/115015663347-Requirements-and-Best-Practices-for-Images-in-Your-Etsy-Shop?segment=selling"
+    },
+    "gum": {
+      "name": "Adding cover and thumbnail images - Gumroad Help Center",
+      "url": "https://gumroad.com/help/article/60-adding-a-cover-image"
+    },
+    "ebay": {
+      "name": "How to customize your eBay Store",
+      "url": "https://export.ebay.com/en/growth/ebay-store/customize-your-ebay-store/"
+    },
+    "fiverr": {
+      "name": "Creating Gig images and tagging your Gig gallery – Fiverr Help Center",
+      "url": "https://help.fiverr.com/hc/en-us/articles/15863342952977-Creating-Gig-images-and-tagging-your-Gig-gallery"
+    },
+    "dcs": {
+      "name": "Server Banners – Discord",
+      "url": "https://support.discord.com/hc/en-us/articles/360028716472-Server-Banners"
+    },
+    "sc": {
+      "name": "Update Your Profile Image and Header – SoundCloud Help Center",
+      "url": "https://help.soundcloud.com/hc/en-us/articles/115003450007-Update-Your-Profile-Image-and-Header"
+    },
+    "sp": {
+      "name": "Artist image guidelines - Spotify",
+      "url": "https://support.spotify.com/pg/artists/article/artist-image-guidelines/"
+    },
+    "pt": {
+      "name": "How to change your cover image – Help Centre",
+      "url": "https://support.patreon.com/hc/en-gb/articles/203913369-How-to-change-your-cover-image"
+    },
+    "fl": {
+      "name": "Change your Flickr cover photo – Flickr Help Center",
+      "url": "https://www.flickrhelp.com/hc/en-us/articles/4404070398228-Change-your-Flickr-cover-photo"
+    },
+    "me": {
+      "name": "Your profile page – Medium Help Center",
+      "url": "https://help.medium.com/hc/en-us/articles/115004747067-Your-profile-page"
+    },
+    "tfree": {
+      "name": "Customize your community banner in Microsoft Teams Free | Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/teams/free/communities/customize-your-community-banner-in-microsoft-teams-free"
+    },
+    "tt": {
+      "name": "TikTok Help",
+      "url": "https://support.tiktok.com/en/using-tiktok/creating-videos/editing-posting-and-deleting?lang=en"
+    },
+    "vimeo": {
+      "name": "About managing your Vimeo profile page – Vimeo Help Center",
+      "url": "https://help.vimeo.com/hc/en-us/articles/12425669540113-About-managing-your-Vimeo-profile-page"
+    },
+    "clip": {
+      "name": "Clipboard: writeText() method - Web APIs | MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText"
+    },
+    "blob": {
+      "name": "HTMLCanvasElement: toBlob() method - Web APIs | MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob"
+    },
+    "ig": {
+      "name": "Instagram Reel Size 2026: 1080x1920 and Every Crop · AI Social Media Now",
+      "url": "https://www.aisocialmedianow.com/blog/instagram-reel-size"
+    }
+  }
+}
