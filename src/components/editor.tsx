@@ -8,7 +8,9 @@ import { getPreset, fileType, fileRule, formats, pixels, type Draft, type Preset
 import { useStudio } from '@/lib/studio'
 import { prepare, render, type Result } from '@/lib/render'
 import { download, encode } from '@/lib/download'
+import { shouldPromptAfterExport } from '@/lib/github'
 import { Header, Modal } from './common'
+import { GitHubPrompt } from './github'
 import { Button } from './ui/button'
 import Preview from './preview'
 import { Sidebar } from './sidebar'
@@ -24,7 +26,8 @@ export function Editor({ preset, children }: { preset?: Preset; children?: React
   const [expanded, expand] = useState(false)
   const [menu, toggle] = useState(false)
   const [confirm, setConfirm] = useState(false)
-  const [message, notify] = useState('')
+  const [notice, notify] = useState<string | { githubPrompt: string }>('')
+  const prompting = typeof notice !== 'string'
   const [delivery, present] = useState<Delivery>()
   const p = !ready && preset ? preset : getPreset(draft)
   const active = paint?.draft === draft ? paint : undefined
@@ -51,7 +54,10 @@ export function Editor({ preset, children }: { preset?: Preset; children?: React
   useEffect(() => {
     function keys(e: KeyboardEvent) {
       if (document.querySelector('[role="dialog"]')) return
-      if (e.key === 'Escape') expand(false)
+      if (e.key === 'Escape') {
+        if (prompting) notify('')
+        else expand(false)
+      }
       if (!(e.ctrlKey || e.metaKey) || e.altKey) return
       const key = e.key.toLowerCase()
       if (key === 'z' || key === 'y') {
@@ -62,12 +68,17 @@ export function Editor({ preset, children }: { preset?: Preset; children?: React
     }
     window.addEventListener('keydown', keys)
     return () => window.removeEventListener('keydown', keys)
-  }, [redo, undo])
+  }, [redo, undo, prompting])
   useEffect(() => {
-    if (!message) return
+    if (!notice || typeof notice !== 'string') return
     const id = window.setTimeout(() => notify(''), 5000)
     return () => clearTimeout(id)
-  }, [message])
+  }, [notice])
+  const finishExport = useCallback((file?: File) => {
+    const status = file ? 'Download started' : 'Banner shared'
+    if (shouldPromptAfterExport()) notify({ githubPrompt: status })
+    else notify(file ? status + ' · ' + file.name : status)
+  }, [])
   const save = useCallback(
     async (force = false) => {
       if (!canvas.current || !result || busy) return
@@ -83,7 +94,7 @@ export function Editor({ preset, children }: { preset?: Preset; children?: React
           present(pkg)
         else {
           download(pkg.file)
-          notify('Download started · ' + pkg.file.name)
+          finishExport(pkg.file)
         }
       } catch (e) {
         notify(e instanceof Error ? e.message : 'Download failed. Please retry.')
@@ -91,11 +102,14 @@ export function Editor({ preset, children }: { preset?: Preset; children?: React
         loading(false)
       }
     },
-    [busy, p, draft.format, result],
+    [busy, p, draft.format, result, finishExport],
   )
   return (
     <MotionConfig reducedMotion="user">
-      <div className={'editor' + (expanded ? ' is-expanded' : '')}>
+      <div
+        className={'editor' + (expanded ? ' is-expanded' : '')}
+        onPointerDown={prompting ? () => notify('') : undefined}
+      >
         <Header>
           <div className="history">
             <button
@@ -169,13 +183,17 @@ export function Editor({ preset, children }: { preset?: Preset; children?: React
           />
         </div>
       </div>
-      {message && (
-        <div className="toast" role="status">
-          {message}
-          <button aria-label="Dismiss" onClick={() => notify('')}>
-            <X size={16} />
-          </button>
-        </div>
+      {prompting ? (
+        <GitHubPrompt status={notice.githubPrompt} dismiss={() => notify('')} />
+      ) : (
+        notice && (
+          <div className="toast" role="status">
+            {notice}
+            <button aria-label="Dismiss" onClick={() => notify('')}>
+              <X size={16} />
+            </button>
+          </div>
+        )
       )}
       {confirm && (
         <Modal
@@ -214,6 +232,7 @@ export function Editor({ preset, children }: { preset?: Preset; children?: React
             onClick={() => {
               download(delivery.file)
               present(undefined)
+              finishExport(delivery.file)
             }}
           >
             <Download />
@@ -226,6 +245,7 @@ export function Editor({ preset, children }: { preset?: Preset; children?: React
                 try {
                   await navigator.share({ files: [delivery.file] })
                   present(undefined)
+                  finishExport()
                 } catch (e) {
                   if ((e as Error).name !== 'AbortError')
                     notify('Sharing failed. Try Save file instead.')

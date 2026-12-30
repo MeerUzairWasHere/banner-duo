@@ -2,6 +2,8 @@ import { expect, test, type Page } from '@playwright/test'
 import sharp from 'sharp'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+const support = (page: Page) => page.getByRole('complementary', { name: 'Support BannerDuo' })
+const repo = 'https://github.com/MeerUzairWasHere/banner-duo'
 async function load(page: Page, path = '/') {
   await page.goto(path)
   await expect(page.getByText('Fits all views')).toBeVisible()
@@ -13,6 +15,43 @@ async function save(page: Page, name: string) {
   const image = sharp(await file.path())
   return { image, meta: await image.metadata(), name: file.suggestedFilename() }
 }
+
+test('shows GitHub stars and prompts once after a download across page loads', async ({ page }) => {
+  await page.route('**/api/github-stars', (route) => route.fulfill({ json: { stars: 12345 } }))
+  await load(page)
+  const star = page.getByRole('link', { name: 'Star BannerDuo on GitHub · 12,345 stars' })
+  const headerStar = page.getByRole('banner').locator(star)
+  await expect(headerStar).toHaveAttribute('href', repo)
+  await expect(headerStar).toHaveAttribute('target', '_blank')
+  await expect(headerStar).toContainText('12.3K')
+  await expect(support(page)).toHaveCount(0)
+  await save(page, 'Download PNG')
+  await expect(support(page).locator(star)).toHaveAttribute('href', repo)
+  await expect(support(page).getByRole('link', { name: 'Follow creator' })).toHaveAttribute(
+    'href',
+    'https://github.com/MeerUzairWasHere',
+  )
+  await button(page, 'Dismiss GitHub prompt').click()
+  await expect(support(page)).toHaveCount(0)
+  await load(page)
+  await save(page, 'Download PNG')
+  await expect(page.getByRole('status')).toContainText('Download started')
+  await expect(support(page)).toHaveCount(0)
+})
+
+test('keeps a zero count visible and the star link usable when GitHub is offline', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.route('**/api/github-stars', (route) => route.fulfill({ json: { stars: 0 } }))
+  await page.goto('/gallery')
+  const star = page.getByRole('link', { name: /Star BannerDuo on GitHub/ })
+  await expect(star.getByText('0', { exact: true })).toBeInViewport()
+  await expect(page.getByRole('link', { name: 'Open editor' })).toBeInViewport()
+  await page.route('**/api/github-stars', (route) => route.fulfill({ json: { stars: null } }))
+  await load(page)
+  await expect(star).toHaveAccessibleName('Star BannerDuo on GitHub')
+  await expect(star).toHaveAttribute('href', repo)
+  await expect(star).toBeInViewport()
+})
 
 test('pastes five pairs, preserves the third exactly and exports only the original artwork', async ({
   page,
@@ -154,6 +193,7 @@ test('failed fonts and failed encoding offer recovery', async ({ page }) => {
   })
   await button(page, 'Download PNG').click()
   await expect(page.getByText(/Could not create the image/)).toBeVisible()
+  await expect(support(page)).toHaveCount(0)
 })
 test('narrow screens keep the preview first and expose a save fallback', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 })
@@ -164,13 +204,42 @@ test('narrow screens keep the preview first and expose a save fallback', async (
   await button(page, 'TV').click()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
   await button(page, 'Download PNG').click()
+  await expect(button(page, 'Save file')).toBeVisible()
+  await expect(support(page)).toHaveCount(0)
   const { meta } = await save(page, 'Save file')
   expect(meta).toMatchObject({ width: 2560, height: 1440 })
+  await expect(support(page)).toBeInViewport({ ratio: 1 })
+  await page.keyboard.press('Escape')
+  await expect(support(page)).toHaveCount(0)
   await button(page, 'Navigation').click()
   await page.getByRole('link', { name: 'Size guide' }).click()
   await page.getByRole('searchbox').fill('LinkedIn Page')
   await page.getByRole('link', { name: 'LinkedIn Page', exact: true }).click()
   await expect(page.locator('canvas')).toHaveAttribute('width', '1512')
+})
+
+test('waits for a successful mobile share before prompting', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.addInitScript(() => {
+    let canceled = true
+    Object.defineProperty(navigator, 'canShare', { value: () => true })
+    Object.defineProperty(navigator, 'share', {
+      value: async () => {
+        if (canceled) {
+          canceled = false
+          throw new DOMException('Canceled', 'AbortError')
+        }
+      },
+    })
+  })
+  await load(page)
+  await button(page, 'Download PNG').click()
+  await button(page, 'Share or save to photos').click()
+  await expect(support(page)).toHaveCount(0)
+  await button(page, 'Share or save to photos').click()
+  await expect(support(page)).toContainText('Banner shared')
+  await page.locator('#headline').click()
+  await expect(support(page)).toHaveCount(0)
 })
 
 test('mobile safe area, preview photo and bold editing stay local', async ({ page }) => {

@@ -20,6 +20,7 @@ import {
   ImageIcon,
 } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from './ui/dialog'
+import { GitHubStar } from './github'
 import { useStudio } from '@/lib/studio'
 import { type Preset } from '@/lib/catalog'
 
@@ -56,6 +57,7 @@ export function Header({ children }: { children?: ReactNode }) {
         ))}
       </nav>
       <div className="actions">
+        <GitHubStar />
         <span
           title={local ? 'Draft and favorites stay in this browser.' : 'Device storage is unavailable.'}
           className="saved"
@@ -66,7 +68,7 @@ export function Header({ children }: { children?: ReactNode }) {
         {children ?? (
           <Link className="primary" href="/">
             <PenLine size={16} />
-            Open editor
+            <span className="max-[361px]:sr-only">Open editor</span>
           </Link>
         )}
         <button

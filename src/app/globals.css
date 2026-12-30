@@ -202,6 +202,18 @@ nav a,
   margin-left: auto;
   gap: 20px;
 }
+.github-star {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.star-count {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #f1f1f6;
+  color: #515163;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
 .saved {
   color: #747688;
   font-size: 12.5px;
@@ -995,6 +1007,20 @@ input[type='range']::-moz-range-thumb {
   padding: 12px 19px;
   gap: 14px;
 }
+.github-prompt {
+  position: fixed;
+  z-index: 9;
+  bottom: 18px;
+  right: var(--gutter);
+  width: min(340px, 100% - 2 * var(--gutter));
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow:
+    0 8px 36px #26234b20,
+    0 2px 6px #26234b08;
+}
 .modal {
   border-radius: 18px;
   max-height: 90dvh;
@@ -1078,10 +1104,12 @@ input[type='range']::-moz-range-thumb {
   flex-shrink: 0;
   color: var(--purple);
 }
-@media (max-width: 1100px) {
+@media (max-width: 1300px) {
   .saved {
     display: none;
   }
+}
+@media (max-width: 1100px) {
   .history {
     border: 0;
     padding: 0;
@@ -1169,6 +1197,25 @@ input[type='range']::-moz-range-thumb {
   .swatches button,
   .pick-color {
     width: 30px;
+  }
+}
+@media (901px <= width <= 1190px), (max-width: 760px) {
+  .top .star-label span {
+    display: none;
+  }
+}
+@media (901px <= width <= 990px), (541px <= width <= 650px), (max-width: 450px) {
+  .top .github-star {
+    height: 34px;
+    padding: 0 8px;
+    gap: 6px;
+  }
+  .top .star-label {
+    display: none;
+  }
+  .top .star-count {
+    padding: 0;
+    background: none;
   }
 }
 @media (max-width: 990px) {
@@ -1503,9 +1550,13 @@ input[type='range']::-moz-range-thumb {
   .toast {
     bottom: 85px;
   }
+  .github-prompt {
+    bottom: calc(78px + env(safe-area-inset-bottom));
+  }
   .top .primary {
     font-size: 12px;
-    padding: 9px 12px;
+    padding: 9px 8px;
+    white-space: nowrap;
   }
   .actions {
     gap: 3px;
@@ -1523,6 +1574,16 @@ input[type='range']::-moz-range-thumb {
   }
   .option small {
     font-size: 10px;
+  }
+}
+@media (max-width: 370px) {
+  .github-prompt .star-label span {
+    display: none;
+  }
+}
+@media (361px <= width <= 420px) {
+  .top .primary svg {
+    display: none;
   }
 }
 @media (max-width: 390px) {
@@ -1571,9 +1632,6 @@ input[type='range']::-moz-range-thumb {
   }
   .brand {
     font-size: 19px;
-  }
-  .top .primary svg {
-    display: none;
   }
   .picker > svg:last-child {
     margin: 0;
@@ -1882,6 +1940,12 @@ input[type='range']::-moz-range-thumb {
   min-width: 0;
 }
 @media (max-width: 360px) {
+  .top {
+    padding-inline: 12px;
+  }
+  .history .icon {
+    width: 28px;
+  }
   .picker > span:nth-child(2) {
     max-width: 90px;
   }

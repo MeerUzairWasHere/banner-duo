@@ -6,6 +6,7 @@ import '@fontsource-variable/lora'
 import '@fontsource-variable/jetbrains-mono'
 import './globals.css'
 import { StudioProvider } from '@/lib/studio'
+import { GitHubStarsProvider } from '@/components/github'
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://bannerduo.com'),
@@ -17,7 +18,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <StudioProvider>{children}</StudioProvider>
+        <GitHubStarsProvider>
+          <StudioProvider>{children}</StudioProvider>
+        </GitHubStarsProvider>
       </body>
     </html>
   )
